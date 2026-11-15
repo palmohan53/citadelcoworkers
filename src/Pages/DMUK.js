@@ -5,7 +5,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { faFacebookF, faInstagram, faLinkedinIn, faYoutube } from "@fortawesome/free-brands-svg-icons";
-
+import { Helmet } from "react-helmet-async";
 
 const UKTestimonials = lazy(() =>
   import("../Component/UKTestimonials")
@@ -2089,7 +2089,14 @@ const activePortfolio = data[active]?.portfolio || [];
   return (
     
     <>
-    
+    <Helmet>
+  <title>Build Your Digital Marketing Team for the AI Era | Citadel</title>
+
+  <meta
+    name="description"
+    content="Build your marketing team with vetted specialists across SEO, PPC, social media, content and AI-era search. Get coordinated marketing execution with Citadel Coworkers."
+  />
+</Helmet>
       <style>{`
       @import url('https://fonts.googleapis.com/css2?family=Phudu:wght@300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 .dm-top-contact-bar {
@@ -7840,22 +7847,22 @@ body {
       
 <div className="dm-top-contact-bar">
   <div className="container dm-top-contact-inner">
-    <div className="dm-top-contact-details">
-      <div class="phonei-icon">
+    <div class="phonei-icon">
 <img src="/images/phone-call.webp"  onClick={() => setPhoneOpen(!phoneOpen)}></img>
     </div>
     <div  className={`mobile-phn-numver ${
       phoneOpen ? "phone-open" : ""
     }`}>
-  <a href="tel:+919711991245" className="dm-top-contact-item dm-top-india no-ph-mobile-hide "><span className="dm-top-country-flag "></span><span> +919711991245</span></a>
+  <a href="tel:+919711991245" className="dm-top-contact-item dm-top-india "><span className="dm-top-country-flag "></span><span> +919711991245</span></a>
       <span className="dm-top-divider"></span>
-      <a href="tel:+19294707990" className="dm-top-contact-item dm-top-usa no-ph-mobile-hide"><span className="dm-top-country-flag"></span><span>+19294707990
+      <a href="tel:+19294707990" className="dm-top-contact-item dm-top-usa "><span className="dm-top-country-flag"></span><span>+19294707990
 </span></a>
 
     </div>
-      <a href="tel:+919711991245" className="dm-top-contact-item dm-top-india"><span className="dm-top-country-flag"></span><span> +919711991245</span></a>
+    <div className="dm-top-contact-details">
+      <a href="tel:+919711991245" className="dm-top-contact-item dm-top-india no-ph-mobile-hide"><span className="dm-top-country-flag "></span><span> +919711991245</span></a>
       <span className="dm-top-divider"></span>
-      <a href="tel:+19294707990" className="dm-top-contact-item dm-top-usa"><span className="dm-top-country-flag"></span><span>+19294707990
+      <a href="tel:+19294707990" className="dm-top-contact-item dm-top-usa no-ph-mobile-hide"><span className="dm-top-country-flag"></span><span>+19294707990
 </span></a>
       <span className="dm-top-divider"></span>
       <a href="mailto:sales@citadelcoworkers.com" className="dm-top-contact-item"><FontAwesomeIcon className="dm-top-email-icon" icon={faEnvelope} /><span>sales@citadelcoworkers.com</span></a>
@@ -7868,7 +7875,6 @@ body {
     </div>
   </div>
 </div>
-
 
 <section class="meta-ads-hero">
   <div class="meta-ads-container">
@@ -7892,7 +7898,12 @@ Team You Need for
       </p>
 
       <div class="meta-buttons">
-        <a href="#hire-experts" class="meta-btn meta-btn-primary">
+        <a  class="meta-btn meta-btn-primary" onClick={() =>
+      formRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      })
+    }>
           Start Your Trial Today <span>→</span>
         </a>
 

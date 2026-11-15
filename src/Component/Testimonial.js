@@ -4,7 +4,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const Testimonial = ({ serviceTestimonial }) => {
-  // ✅ OLD slider settings
   const settings = {
     dots: false,
     arrows: false,
@@ -32,12 +31,9 @@ const Testimonial = ({ serviceTestimonial }) => {
   };
 
   const listing = serviceTestimonial?.data?.listing || [];
-
-  // ✅ FIRST ITEM ACF
-  const firstItem = listing?.[0] || {};
+  const firstItem = listing[0] || {};
   const acf = firstItem?.acf || {};
 
-  // ✅ IF TITLE EXISTS => SHOW ACF DESIGN
   const hasAcfTitle =
     acf?.testiniminal_header ||
     acf?.testimonial_header ||
@@ -61,7 +57,7 @@ const Testimonial = ({ serviceTestimonial }) => {
 
             <div className="mt-3">
               <Slider {...settings}>
-                {listing?.slice(0, 7).map((data, index) => (
+                {listing.slice(0, 7).map((data, index) => (
                   <div key={index}>
                     <div className="contentBx">
                       <img
@@ -92,11 +88,13 @@ const Testimonial = ({ serviceTestimonial }) => {
                       </ul>
 
                       <h4>
-                        <img
-                          src={data?.banner}
-                          alt={data?.post_title || "Client"}
-                          className="testimonialImg"
-                        />{" "}
+                        {data?.banner && (
+                          <img
+                            src={data.banner}
+                            alt={data?.post_title || "Client"}
+                            className="testimonialImg"
+                          />
+                        )}{" "}
                         {data?.post_title}
                       </h4>
                     </div>
@@ -105,7 +103,6 @@ const Testimonial = ({ serviceTestimonial }) => {
               </Slider>
             </div>
           </div>
-
           <style>{sliderWidthFixCss}</style>
         </section>
       )}
@@ -115,9 +112,7 @@ const Testimonial = ({ serviceTestimonial }) => {
 
 export default Testimonial;
 
-/* =========================
-   ✅ ACF DESIGN
-========================= */
+/* ACF testimonial slider */
 const TestimonialAcfSlider = ({ listing }) => {
   const acfSliderSettings = {
     dots: true,
@@ -154,11 +149,10 @@ const TestimonialAcfSlider = ({ listing }) => {
                 acf?.testimonials_header ||
                 "";
 
-              const quoteHtml =
-                data?.post_excerpt || data?.post_content || "";
-
+              const quoteHtml = data?.post_excerpt || data?.post_content || "";
               const clientName = data?.post_title || "Client Name";
               const clientImage = data?.banner || "";
+              const clientDescription = acf?.client_des || "";
 
               const clientRole =
                 acf?.client_designation ||
@@ -173,38 +167,31 @@ const TestimonialAcfSlider = ({ listing }) => {
                 acf?.key_outcomes_4,
               ].filter(Boolean);
 
-              const keyOutcomes = keyOutcomesRaw
-                .slice(0, 3)
-                .map((text) => {
-                  const str = String(text).trim();
+              const keyOutcomes = keyOutcomesRaw.slice(0, 3).map((text) => {
+                const str = String(text).trim();
+                const match = str.match(
+                  /^((?:\d+(?:\.\d+)?\s*[KMB]?)\s*(?:to|–|-|→|➡️|->)\s*(?:\d+(?:\.\d+)?\s*[KMB]?)|\d+%|\d+(?:\.\d+)?\s*(?:hrs|hours|days|x|X))\s*(.*)$/i
+                );
 
-                  const match = str.match(
-                    /^((?:\d+(?:\.\d+)?\s*[KMB]?)\s*(?:to|–|-|→|➡️|->)\s*(?:\d+(?:\.\d+)?\s*[KMB]?)|\d+%|\d+(?:\.\d+)?\s*(?:hrs|hours|days|x|X))\s*(.*)$/i
-                  );
-
-                  return {
-                    value: match?.[1] || "",
-                    label: (match?.[2] || str).trim(),
-                  };
-                });
+                return {
+                  value: match?.[1] || "",
+                  label: (match?.[2] || str).trim(),
+                };
+              });
 
               return (
-                <div key={index}>
+                <div key={data?.ID || index}>
                   <div className="acfCard">
                     {header ? (
                       <h2
                         className="acfMainTitle"
-                        dangerouslySetInnerHTML={{
-                          __html: header,
-                        }}
+                        dangerouslySetInnerHTML={{ __html: header }}
                       />
                     ) : null}
 
                     <div
                       className="acfQuote"
-                      dangerouslySetInnerHTML={{
-                        __html: quoteHtml,
-                      }}
+                      dangerouslySetInnerHTML={{ __html: quoteHtml }}
                     />
 
                     <h4 className="acfClientSliderLine">
@@ -215,31 +202,31 @@ const TestimonialAcfSlider = ({ listing }) => {
                           className="testimonialImg"
                         />
                       ) : null}
-
-                      {clientName}
+                    <span className="name-cli">{clientName}    {/* Client description appears directly below the client name */}
+                    {clientDescription ? (
+                      <div
+                        className="acfClientDescription"
+                        dangerouslySetInnerHTML={{ __html: clientDescription }}
+                      />
+                    ) : null}</span>  
+               
                     </h4>
 
+               
+
                     {clientRole ? (
-                      <div className="acfClientRole">
-                        {clientRole}
-                      </div>
+                      <div className="acfClientRole">{clientRole}</div>
                     ) : null}
 
                     {keyOutcomes.length > 0 && (
                       <>
-                        <div className="acfKeyLabel">
-                          Key Outcomes
-                        </div>
-
+                        <div className="acfKeyLabel">Key Outcomes</div>
                         <div className="acfOutcomeGrid">
-                          {keyOutcomes.map((o, idx) => (
-                            <div
-                              className="acfOutcomeBox"
-                              key={idx}
-                            >
+                          {keyOutcomes.map((outcome, idx) => (
+                            <div className="acfOutcomeBox" key={idx}>
                               <div className="acfOutcomeText">
-                                <span>{o.value}</span>{" "}
-                                {o.label}
+                                {outcome.value ? <span>{outcome.value}</span> : null}{" "}
+                                {outcome.label}
                               </div>
                             </div>
                           ))}
@@ -260,138 +247,125 @@ const TestimonialAcfSlider = ({ listing }) => {
   );
 };
 
-/* =========================
-   ✅ Width Fix CSS
-========================= */
 const sliderWidthFixCss = `
-.testimonial .slick-slider{
-  max-width:100%;
+.testimonial .slick-slider {
+  max-width: 100%;
 }
-.testimonial .slick-list{
-  overflow:hidden;
+.testimonial .slick-list {
+  overflow: hidden;
 }
-.testimonial .slick-track{
-  display:flex;
+.testimonial .slick-track {
+  display: flex;
 }
-.testimonial .slick-slide > div{
-  padding:0 12px;
-  box-sizing:border-box;
+.testimonial .slick-slide > div {
+  padding: 0 12px;
+  box-sizing: border-box;
 }
-.testimonial img{
-  max-width:100%;
+.testimonial img {
+  max-width: 100%;
 }
 `;
 
-/* =========================
-   ✅ ACF CSS
-========================= */
 const acfCss = `
-.testimonialAcfWrap{
-  padding:70px 0;
-  background:#fff;
+.testimonialAcfWrap {
+  padding: 70px 0;
+  background: #fff;
 }
-
-.testimonialAcfWrap .slick-initialized .slick-slide div{
-  height:auto;
+.testimonialAcfWrap .slick-initialized .slick-slide div {
+  height: auto;
 }
-
-.testimonialAcfWrap .slick-initialized .slick-slide{
-  display:block !important;
+.testimonialAcfWrap .slick-initialized .slick-slide {
+  display: block !important;
 }
-
-.acfCard{
-  max-width:980px;
-  margin:0 auto;
-  text-align:center;
+.acfCard {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
 }
-
-.acfMainTitle{
-  font-size:26px;
-  font-weight:800;
-  color:#1749d6;
-  margin-bottom:4px;
+.acfMainTitle {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1749d6;
+  margin-bottom: 4px;
 }
-
-.acfQuote{
-  max-width:820px;
-  margin:0 auto 18px;
-  line-height:1.9;
-  color:#111827;
+.acfQuote {
+  max-width: 820px;
+  margin: 0 auto 18px;
+  line-height: 1.9;
+  color: #111827;
 }
-
-.acfClientSliderLine{
-  margin:16px 0 4px;
-  font-size:16px;
-  font-weight:800;
-  color:#111827;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
+.acfClientSliderLine {
+  margin: 16px 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
-
-.acfClientSliderLine .testimonialImg{
-  width:46px;
-  height:46px;
-  border-radius:50%;
-  object-fit:cover;
+.acfClientSliderLine .testimonialImg {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
 }
-
-.acfClientRole{
-  font-size:13px;
-  color:#6b7280;
-  margin-bottom:22px;
+  span.name-cli {
+    text-align: left;
 }
+.acfClientDescription {
 
-.acfKeyLabel{
-  margin:5px 0 14px;
-  font-size:18px;
-  font-weight:800;
-  color:#1749d5;
+color: #00cc83;
+    font-size: 12px;
+    margin-top: 2px;
+
 }
-
-.acfOutcomeGrid{
-  display:flex;
-  justify-content:center;
-  gap:22px;
-  flex-wrap:wrap;
+.acfClientRole {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 22px;
 }
-
-.acfOutcomeBox{
-  flex:1;
-  border:1.6px dashed #2551d5;
-  border-radius:14px;
-  padding:18px 14px;
-  background:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+.acfKeyLabel {
+  margin: 5px 0 14px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1749d5;
 }
-
-.acfOutcomeText{
-  font-size:14px;
-  line-height:1.25;
-  color:#111827;
+.acfOutcomeGrid {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
 }
-
-.acfOutcomeText span{
-  font-weight:800;
-  color:#1749d6;
+.acfOutcomeBox {
+  flex: 1;
+  border: 1.6px dashed #2551d5;
+  border-radius: 14px;
+  padding: 18px 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
-@media(max-width:768px){
-
-  .acfMainTitle{
-    font-size:22px;
+.acfOutcomeText {
+  font-size: 14px;
+  line-height: 1.25;
+  color: #111827;
+}
+.acfOutcomeText span {
+  font-weight: 800;
+  color: #1749d6;
+}
+@media (max-width: 768px) {
+  .acfMainTitle {
+    font-size: 22px;
   }
-
-  .acfClientSliderLine{
-    flex-direction:column;
-    gap:8px;
+  .acfClientSliderLine {
+    flex-direction: column;
+    gap: 8px;
   }
-
-  .acfOutcomeBox{
-    width:min(260px,92vw);
+  .acfOutcomeBox {
+    width: min(260px, 92vw);
   }
 }
 `;

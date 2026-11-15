@@ -10020,10 +10020,13 @@ section.Form-section-new .benefits-box {
 }
  
 }
+.App.hire-community-manager .bannerProfile.serviceProfile img {
+    filter: none;
+}
 section.innerBanner.blogDetailsSec.singleblog {
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: bottom;
+    background-position: center;
 }
 section.Form-section-new .benefit-item:hover {
     background: #efefef;
@@ -11071,3 +11074,7 @@ section.banner .slick-track {
 .sliderWrp {
         overflow: hidden;
     }
+
+
+
+    

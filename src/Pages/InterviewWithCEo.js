@@ -200,7 +200,7 @@ What’s the future of remote staffing services and global teams?
   decoding="async"
   width="400"
   height="450"
-  alt="Suresh Sharma"/>
+  />
           
           
           </div>

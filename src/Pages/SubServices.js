@@ -36,9 +36,11 @@ import UnderstandingProductDesigner  from "../Component/ProductDesignerRole";
 import ProductDesignerComparison from "../Component/ProductcomparisonData";
 import ProductDesignerIndustrySection from "../Component/ProductDesignerIndustrySection";
 import WorkflowSection from '../Component/ProductDesignerpageWorkflow';
-import GameDesignerCapabilities from '../Component/GameDesignerCapabilities'
-import CharacteranimationIndesurty from '../Component/CartooncharacterIndustries'
+import GameDesignerCapabilities from '../Component/GameDesignerCapabilities';
+import CharacteranimationIndesurty from '../Component/CartooncharacterIndustries';
+import CoreCompetenciesCommunityManager from '../Component/CoreCompetenciesCommunityManager';
 import GameDesignerIPProtection from '../Component/GameDesignerIPProtection';
+import CommunityManagementExpertise from '../Component/CommunityManagementExpertise';
 import LogoMotionDesignerCompetencies from '../Component/CompetenciesLOGOMOTIONDESIGNE';
 import LogoanimationIPProtection   from "../Component/LogoanimationIPProtection";
 import ExtraSection from "../Component/Extrasection";
@@ -1008,7 +1010,8 @@ UnderstandingProductDesigner: (
   GameDesignerIPProtection:<GameDesignerIPProtection></GameDesignerIPProtection>,
   ProductDesignerIndustrySection:<ProductDesignerIndustrySection></ProductDesignerIndustrySection>,
   WorkflowSection:<WorkflowSection />,
-
+  CommunityManagementExpertise:<CommunityManagementExpertise></CommunityManagementExpertise>,
+  CoreCompetenciesCommunityManager:<CoreCompetenciesCommunityManager></CoreCompetenciesCommunityManager>,
   ContactForm: ( 
    <section className="Form-section-new" ref={contactref}>
   <div className="container">

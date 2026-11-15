@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter } from 'react-router-dom';
 import {
   QueryClient,
@@ -15,14 +16,17 @@ const queryClient = new QueryClient({
     },
   },
 })
+
 root.render(
-  <QueryClientProvider client={queryClient}>
-    <React.StrictMode>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </React.StrictMode>
-  </QueryClientProvider>
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <React.StrictMode>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </React.StrictMode>
+    </QueryClientProvider>
+  </HelmetProvider>
 );
 // function sendToAnalytics(metric) {
 //   const body = JSON.stringify(metric);

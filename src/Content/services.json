@@ -8103,7 +8103,7 @@
            "sectionsOrder": [
     "hero",
      "number",
-	"UnderstandingProductDesigner",
+
     "Services",
    "TeamSection",
     "certifications",
@@ -8129,7 +8129,7 @@
                     {
                         "imageUrl": "images/aggregate.png",
                         "title": "Hire An E-commerce Assistant In India",
-                        "body": "Our AI-powered ecommerce assistants process listings faster, resolve support tickets smarter and manage your store operations  -starting at $8/hour",
+                        "body": "Our AI-powered ecommerce assistants manage listings, resolve tickets and manage your store operations - starting at $8/hour",
                         "buttonText": "Get Your E-Commerce Assistant Today"
                         
                     }
@@ -8217,14 +8217,6 @@
     "factor": "Skillset",
     "inHouseDesigner": "Dependent on the individual hire",
     "citadelCoworkers": "Listing specialists, support executives, coordinators and ops assistants"
-  },{
-    "factor": "Scalability",
-    "inHouseDesigner": "Requires rehiring at every growth stage phase",
-    "citadelCoworkers": "On-demand team expansion with zero overhead"
-  },{
-    "factor": "Timezone Support",
-    "inHouseDesigner": "Business hours only",
-    "citadelCoworkers": "Extended coverage across the US, UK, AU and global time zones"
   }
   
   ]
@@ -8316,6 +8308,225 @@
             {
                "text": "Hire Your Dedicated E-Commerce Virtual Assistant & Build The Operations Your Store Deserves",
 			   "buttontext":"Hire Your E-commerce Assistant Now"
+            }
+        ]
+		
+        },
+        {
+            "categoryUrl": "hire-community-manager",
+            "categoryName": "Community Management",
+            "pageMetaTitle": "Hire A Community Manager In India",
+            "pageMetaContent": "Build thriving brand communities to drive engagement and retain loyal audiences with dedicated community management professionals—starting at $7/hour.",
+           "useDynamicSections": true,
+            "name": "Community Management",
+           "sectionsOrder": [
+    "hero",
+     "number",
+	 
+"Services",
+   "TeamSection",
+   "CoreCompetenciesCommunityManager",
+   
+  
+           "ServiceBulkContentUpper",
+           
+       "ToolsSection",
+	     "Comparison",
+       
+       
+         "Testimonial",
+ "pricing",
+ 	 "serviceSection",
+     "CommunityManagementExpertise",
+        "faq",
+
+    "FeaturedInMarquee",
+ 
+   
+       "ContactForm",
+  
+    "Icondesign",
+     "ConcludingSec"
+  ],
+        "banner":[
+                    {
+                        "imageUrl": "images/aggregate.png",
+                        "title": "Hire A Community Manager In India",
+                        "body": "Grow engaged, loyal brand communities with dedicated community management experts - starting at $7/hour",
+                        "buttonText": "Hire Community Manager Now"
+                        
+                    }
+                ],
+             "serviceHeading":[
+                    {
+                        "title": "360° Community Management Services For Every Stage Of Growth",
+                        "body": "Our community managers deliver specialised community management services that integrate seamlessly into your brand's workflow, from strategy and moderation to engagement and analytics, ensuring your community becomes a measurable business asset."
+                    }
+                ],
+            "clientsNumberHeading":[
+                    {
+                        "title":"Metrics That Define Our Community Success",
+                        "body": ""
+                    }
+                ],
+            "clientsNumber":[
+                   
+                    {
+                        "imageUrl": "/images/expert (2).png",
+                        "title": "Community Managers",
+                        "body": "10+ ",
+                        "flipcontent":"Certified experts in online community management"
+                    },
+					  {
+                        "imageUrl": "/images/campaign (2).png",
+                        "title": "Communities Managed",
+                        "body": "100+",
+                        "flipcontent":"Across social, brand and ecommerce platforms"
+                    },
+                    {
+                        "imageUrl": "/images/Industires.png",
+                        "title": "Members Engaged",
+                        "body": "10K+",
+                        "flipcontent":"Driving meaningful conversations and active community participation"
+                    },
+                    {
+                        "imageUrl": "/images/Experience.png",
+                    "title": "Brand-Aligned",   
+                        "body": "100%",
+                        "flipcontent":"Precise execution of your unique community voice & strategy"
+                    }
+                ],
+                 
+  
+             
+				
+	"Comparison":	{
+  "title": "In-House Vs Offshore Community Management: The Smarter Choice?",
+  "body": "Deciding how to staff your community management function has a direct impact on engagement quality, response times, cost per member interaction and your ability to scale. Here is how the two models compare across the dimensions that determine real community outcomes.",
+  "tableheading":[
+  {
+  "heading1":"In-House Community Manager",
+  "heading12":"Citadel Coworkers"}
+  ],
+
+    "tableData": [
+
+
+	
+  {
+    "factor": "Cost",
+    "inHouseDesigner": "Full salary, benefits, software licences and training costs regardless of community activity levels",
+    "citadelCoworkers": "Pay only for community management work delivered, starting from $7/hour with no overhead"
+  },
+  {
+    "factor": "Hiring Time ",
+    "inHouseDesigner": "30 to 60 days on average for community management hiring, with no guarantee of domain depth",
+    "citadelCoworkers": "24–48 hours to match you with a pre-vetted, specialist community manager"
+  },
+  {
+    "factor": "Expertise ",
+    "inHouseDesigner": "Limited to one hire’s platform and strategy skills",
+    "citadelCoworkers": "Specialists across social, messaging and branded platforms, plus consultant-led strategy"
+  },
+  
+{
+    "factor": "Coverage & Scale",
+    "inHouseDesigner": "Business hours only; scaling needs new headcount",
+    "citadelCoworkers": "Extended moderation windows; scale up or down with no re-hiring"
+  }
+  
+  ]
+},
+
+
+
+            "faq":[
+                    {
+                        "title": "01. What does a community manager actually do and how is the role defined?",
+                        "body": "A community manager sits at the intersection of brand strategy, audience psychology, customer experience and platform expertise. They shape how members relate to your brand, directly influencing retention, advocacy, product sentiment and revenue. Whether it's Facebook, LinkedIn, WhatsApp or a private branded platform, our community managers adapt fluently to every environment your audience lives in."
+                    },
+                    {
+                        "title": "02.  What is the difference between a community manager and a social media manager?",
+                        "body": "A social media manager focuses on brand content creation, publishing and advertising performance across social channels. A community manager focuses on the people, member relationships, community culture, moderation, engagement programming and the behavioural dynamics within your owned audience. Community engagement strategy and community operations, rather than content production or paid media management. Many brands need both roles; they are complementary, not interchangeable."
+                    },
+                    {
+                        "title": "03.  Can your community managers handle multiple platforms simultaneously?",
+                        "body": "Yes. Our social media community managers are trained across multiple platforms and can manage Facebook community management, LinkedIn community management, WhatsApp community management and platform-native branded communities under a single coordinated engagement. The content approach, moderation tone and engagement cadence are adapted to each platform's specific norms."
+
+                    },
+                    {
+                        "title": "04. How quickly can a community manager become operational after hiring?",
+                        "body": "Our onboarding process is structured to accelerate time-to-effectiveness: your community manager receives platform access, brand guidelines, moderation frameworks and audience context before day one. For brands undergoing community management outsourcing hiring for the first time, we also conduct a structured community audit in the first week, establishing the baseline from which all performance improvements are measured."
+                    },
+                    {
+                        "title": "05.  Do you work with early-stage communities or only established ones?",
+                        "body": "We work with both. Our community building services are designed to support brands at every stage, from zero-to-launch community builds where strategy, platform setup and initial member acquisition are all required. We have established communities of tens of thousands of members that need operational structure, improved moderation governance or a refreshed engagement strategy. "
+                    },
+					  {
+                        "title": "06. What if I need a community manager for only a specific campaign or platform launch?",
+                        "body": "Our project-based engagement model is built precisely for this. You can hire an online community manager for a single campaign, a platform migration, a product launch, community activation or a moderation audit without committing to an ongoing retainer. All our services are available on a project scope basis, and can transition into a longer-term arrangement if ongoing support is needed after the initial project concludes."
+                    }
+					
+					
+                   
+                ],
+                
+        "bottomServicesHeading":[
+                {
+                    "title": "",
+                    "body": ""
+                }
+            ],
+        "bottomServices":[
+                
+				 {
+                    "title": "",
+                    "body": ""
+                },
+                {
+                    "title": "",
+                    "body": ""
+                },
+                {
+                    "title": "",
+                    "body": ""
+                },
+                {
+                    "title": "",
+                    "body": ""
+                }
+				,
+                {
+                    "title": "",
+                    "body": ""
+                }
+            ],
+             "icontextdesignheading": [
+    {
+      "title": "Why Leading Brands Trust Citadel Coworkers To Hire Community Management Talent In India",
+      "body": "Brand and product teams want community programmes that drive measurable outcomes, not managed accounts that generate activity without retention or advocacy. Citadel Coworkers provides access to India's most experienced community management professionals, with the structure, accountability and domain depth to make your community a genuine business asset.",
+      "centerImageUrl": "/images/ORM.png"
+    }
+  ],
+  "icontextdesign": [
+    { "imageUrl": "", "body": "Access to India's top community manager specialists" },
+    { "imageUrl": "", "body": "Cost-effective community management outsourcing without compromising on quality" },
+    { "imageUrl": "", "body": "24/7 workflow advantage for brands with cross-timezone community audiences" },
+    { "imageUrl": "", "body": "Deep platform specialisation across social platforms and branded community platforms" },
+    { "imageUrl": "", "body": "Pre-vetted professionals with verified community portfolios across brand communities" },
+    { "imageUrl": "", "body": "Full IP assignment and NDA protection on every engagement remain wholly yours" }
+	
+  ],
+		  "Contacttext":[
+            {
+               "text": "Hire A Community Manager Today",
+               "heading":" Community Manager "
+            }
+        ],
+		 "Concludingtext":[
+            {
+               "text": "Hire Pre-Vetted Community Management Specialists From India And Build High-Retention Brand Communities",
+			   "buttontext":"Hire A Community Manager Today"
             }
         ]
 		

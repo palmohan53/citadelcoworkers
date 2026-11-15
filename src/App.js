@@ -6,6 +6,7 @@ import Footer from "./Component/Footer"; import Header from "./Component/Header"
 import './Framework.css';
 import './App.css';
 import './Media.css';
+import HalloweenOfferPopup from "./Component/HalloweenOfferPopup.js"
 const Home = React.lazy(() => import("./Pages/Home"));
 const About = React.lazy(() => import("./Pages/About"));
 const Contact = React.lazy(() => import("./Pages/Contact"));
@@ -43,7 +44,8 @@ const DMlanding = React.lazy(() => import("./Pages/DM.js"));
 const CaseStudiesPage = React.lazy(() => import("./Pages/Casestudy.js"));
 const DMUK = React.lazy(() => import("./Pages/DMUK.js"));
 const DMmetaTeam = React.lazy(() => import("./Pages/DMTeamMeta.js"));
-
+const Newlandingpage = React.lazy(() => import("./Pages/Newlandingpage.js"));
+const CitadelOutsourcingPage = React.lazy(() => import("./Pages/OutsourcingPainPoints.js"));
 function App() {
   const location = useLocation();
 useEffect(() => {
@@ -139,6 +141,9 @@ useEffect(() => {
           title="gtm"
         ></iframe>
       </noscript>
+  
+
+  <HalloweenOfferPopup />
 
       <Header />
 <Suspense fallback={null}>
@@ -165,7 +170,7 @@ useEffect(() => {
         <Route path="/thank-you" element={<ThankYou />} />
         <Route path="/case-studies/:parent/:slug" element={<CaseStudySingle />} />
         <Route path="/case-study/:slug" element={<CaseStudySingle />} />
-        <Route path="*" element={<NotFound />} />
+       
         <Route path="/about-new" element={<Newabout />} />
           <Route path="/services/finance-accounting" element={<FinanceAccounting />} />
         <Route path="/our-mission" element={<OurMission />} />
@@ -182,11 +187,13 @@ useEffect(() => {
             <Route path="/pricing" element={<PricingPage />} />
              <Route path="/uk" element={<UkFiancemetat />} />
              <Route path="/testimonials" element={<Testimonials />} />
-             <Route path="/testimonial" element={<Testimonials />} />
+          
                <Route path="/services/dm-landing" element={<DMlanding />} />
                 <Route path="/services/dm-landing-uk" element={<DMUK />} />
-                     <Route path="/services/DMmetaTeam" element={<DMmetaTeam />} />
+                     <Route path="/services/dm-landing-us" element={<DMmetaTeam />} />
                    <Route path="/case-study" element={<CaseStudiesPage />} />
+                   <Route path="/services/newlandingpage" element={<Newlandingpage />} />
+                    <Route path="/OutsourcingPainPoints" element={<CitadelOutsourcingPage />} />
     <Route path="*" element={<NotFound />} />
       </Routes>
 </Suspense>
