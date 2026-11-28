@@ -64,6 +64,47 @@ useEffect(() => {
   }, [slug]);
 
   /* =====================
+     SEO: TITLE + META DESCRIPTION
+     (API wale HTML ke <title> / <meta> ko document head mein lagata hai)
+  ===================== */
+  useEffect(() => {
+    if (!caseItem?.post_content) return;
+
+    const doc = new DOMParser().parseFromString(caseItem.post_content, "text/html");
+
+    // Agar API alag fields bhejti hai (jaise Yoast), to pehle wo use honge
+    const title =
+      caseItem.meta_title ||
+      doc.querySelector("title")?.textContent?.trim();
+    const description =
+      caseItem.meta_description ||
+      doc.querySelector('meta[name="description"]')?.getAttribute("content");
+
+    const prevTitle = document.title;
+    if (title) document.title = title;
+
+    let meta = document.querySelector('meta[name="description"]');
+    const prevDesc = meta ? meta.getAttribute("content") : null;
+    let created = false;
+
+    if (description) {
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute("name", "description");
+        document.head.appendChild(meta);
+        created = true;
+      }
+      meta.setAttribute("content", description);
+    }
+
+    return () => {
+      document.title = prevTitle;
+      if (created) meta?.remove();
+      else if (meta && prevDesc !== null) meta.setAttribute("content", prevDesc);
+    };
+  }, [caseItem]);
+
+  /* =====================
      SLIDER
   ===================== */
   useEffect(() => {

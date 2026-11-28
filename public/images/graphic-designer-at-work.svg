@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 750 545" width="750" height="545" role="img" aria-label="Graphic designer creating a design on a computer">
+<style>
+/* 4s loop */
+.loop{animation-duration:4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+
+/* canvas: circle draws then fills */
+.c-stroke{stroke-dasharray:190;stroke-dashoffset:190;animation-name:cDraw}
+@keyframes cDraw{0%{stroke-dashoffset:190}25%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+.c-fill{opacity:0;animation-name:cFill}
+@keyframes cFill{0%,24%{opacity:0}32%,88%{opacity:1}96%,100%{opacity:0}}
+.c-group{animation-name:fadeAll}
+@keyframes fadeAll{0%,88%{opacity:1}97%{opacity:0}100%{opacity:1}}
+
+/* rectangle slides in */
+.r-shape{transform-box:fill-box;transform-origin:left center;animation-name:rIn}
+@keyframes rIn{0%,26%{transform:scaleX(0)}42%,88%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+
+/* pen curve */
+.p-path{stroke-dasharray:420;stroke-dashoffset:420;animation-name:pDraw}
+@keyframes pDraw{0%,44%{stroke-dashoffset:420}74%,88%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:420}}
+.p-a1,.p-a2,.p-a3{opacity:0;transform-box:fill-box;transform-origin:center}
+.p-a1{animation-name:a1}.p-a2{animation-name:a2}.p-a3{animation-name:a3}
+@keyframes a1{0%,44%{opacity:0;transform:scale(0)}48%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
+@keyframes a2{0%,58%{opacity:0;transform:scale(0)}62%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
+@keyframes a3{0%,72%{opacity:0;transform:scale(0)}76%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
+
+/* swatch selection ring */
+.sw-ring{animation-name:swMove}
+@keyframes swMove{0%,22%{transform:translateY(0)}28%,48%{transform:translateY(34px)}54%,100%{transform:translateY(68px)}}
+
+/* cursor path */
+.cursor{animation-name:cur}
+@keyframes cur{
+ 0%{transform:translate(0px,0px)}
+ 12%{transform:translate(40px,-30px)}
+ 24%{transform:translate(20px,10px)}
+ 30%{transform:translate(190px,-40px)}
+ 42%{transform:translate(150px,40px)}
+ 48%{transform:translate(40px,70px)}
+ 60%{transform:translate(110px,30px)}
+ 74%{transform:translate(190px,75px)}
+ 88%{transform:translate(120px,20px)}
+ 100%{transform:translate(0px,0px)}}
+
+/* designer: stylus hand */
+.hand{animation-name:hand}
+@keyframes hand{
+ 0%{transform:translate(0,0)}12%{transform:translate(6px,-3px)}24%{transform:translate(2px,2px)}
+ 30%{transform:translate(14px,-4px)}42%{transform:translate(11px,4px)}48%{transform:translate(3px,6px)}
+ 60%{transform:translate(8px,2px)}74%{transform:translate(14px,6px)}88%{transform:translate(9px,1px)}100%{transform:translate(0,0)}}
+.head{transform-box:fill-box;transform-origin:50% 90%;animation-name:nod}
+@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(2deg)}60%{transform:rotate(-1.5deg)}}
+
+/* steam + floating cards */
+.steam{animation-name:steam}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-18px)}}
+.steam2{animation-delay:-2s}
+.float1{animation-name:fl1}.float2{animation-name:fl2}.float3{animation-name:fl1;animation-delay:-2s}
+@keyframes fl1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fl2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.leaf{transform-box:fill-box;transform-origin:50% 100%;animation-name:leaf}
+@keyframes leaf{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.blink{animation-name:blink}
+@keyframes blink{0%,45%,55%,100%{opacity:1}50%{opacity:.2}}
+</style>
+  <!-- background -->
+
+  <!-- floating cards -->
+  <g class="loop float1">
+    <rect x="66" y="70" width="86" height="86" rx="18" fill="#fff" stroke="#d5def6" stroke-width="2"/>
+    <!-- pen tool icon -->
+    <path d="M109 92 95 128h28z" fill="none" stroke="#204ecf" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="109" cy="114" r="4" fill="#204ecf"/>
+    <path d="M100 138h18" stroke="#204ecf" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g class="loop float2">
+    <rect x="690" y="60" width="80" height="80" rx="18" fill="#204ecf"/>
+    <circle cx="718" cy="90" r="10" fill="#fff"/>
+    <circle cx="742" cy="90" r="10" fill="#fff" opacity=".6"/>
+    <circle cx="730" cy="112" r="10" fill="#fff" opacity=".35"/>
+  </g>
+  <g class="loop float3">
+    <g transform="translate(0 -150)"><rect x="700" y="372" width="74" height="74" rx="18" fill="#fff" stroke="#d5def6" stroke-width="2"/>
+    <rect x="718" y="390" width="38" height="38" rx="4" fill="none" stroke="#204ecf" stroke-width="3"/>
+    <rect x="713" y="385" width="10" height="10" rx="2" fill="#204ecf"/>
+    <rect x="751" y="423" width="10" height="10" rx="2" fill="#204ecf"/></g>
+  </g>
+
+  <!-- desk -->
+  <rect x="150" y="440" width="560" height="22" rx="8" fill="#c9d5f5"/>
+  <rect x="170" y="462" width="14" height="120" fill="#b3c3ee"/>
+  <rect x="676" y="462" width="14" height="120" fill="#b3c3ee"/>
+
+  <!-- monitor -->
+  <rect x="408" y="400" width="44" height="42" fill="#9fb2e6"/>
+  <rect x="372" y="434" width="116" height="10" rx="5" fill="#8ea4e0"/>
+  <rect x="268" y="150" width="324" height="256" rx="16" fill="#1d2433"/>
+  <rect x="280" y="162" width="300" height="220" rx="6" fill="#ffffff"/>
+  <circle cx="430" cy="394" r="3.5" fill="#4a5672"/>
+
+  <!-- app UI: top bar dots -->
+  <rect x="280" y="162" width="300" height="18" rx="6" fill="#eef2fd"/>
+  <circle cx="292" cy="171" r="3" fill="#9fb2e6"/><circle cx="302" cy="171" r="3" fill="#9fb2e6"/><circle cx="312" cy="171" r="3" fill="#9fb2e6"/>
+  <!-- left toolbar -->
+  <rect x="284" y="186" width="22" height="190" rx="5" fill="#f4f6fd"/>
+  <rect x="289" y="194" width="12" height="12" rx="3" fill="#204ecf"/>
+  <rect x="289" y="214" width="12" height="12" rx="3" fill="#c9d5f5"/>
+  <rect x="289" y="234" width="12" height="12" rx="3" fill="#c9d5f5"/>
+  <rect x="289" y="254" width="12" height="12" rx="3" fill="#c9d5f5"/>
+  <!-- right palette -->
+  <rect x="548" y="186" width="26" height="190" rx="5" fill="#f4f6fd"/>
+  <circle cx="561" cy="204" r="8" fill="#204ecf"/>
+  <circle cx="561" cy="238" r="8" fill="#6f8fe8"/>
+  <circle cx="561" cy="272" r="8" fill="#b6c8f6"/>
+  <circle cx="561" cy="306" r="8" fill="#1d2433"/>
+  <g class="loop sw-ring"><circle cx="561" cy="204" r="12" fill="none" stroke="#204ecf" stroke-width="2"/></g>
+  <!-- canvas area -->
+  <rect x="312" y="186" width="230" height="190" rx="4" fill="#fbfcff" stroke="#e3e9f8"/>
+
+  <!-- design being made -->
+  <g class="loop c-group">
+    <circle class="loop c-fill" cx="362" cy="240" r="30" fill="#204ecf"/>
+    <circle class="loop c-stroke" cx="362" cy="240" r="30" fill="none" stroke="#204ecf" stroke-width="3"/>
+  </g>
+  <rect class="loop r-shape" x="408" y="214" width="112" height="52" rx="10" fill="#6f8fe8"/>
+  <path class="loop p-path" d="M328 340 C 370 280, 420 380, 460 320 S 520 300, 528 342" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="butt"/>
+  <rect class="loop p-a1" x="324" y="336" width="8" height="8" fill="#fff" stroke="#204ecf" stroke-width="2"/>
+  <rect class="loop p-a2" x="456" y="316" width="8" height="8" fill="#fff" stroke="#204ecf" stroke-width="2"/>
+  <rect class="loop p-a3" x="524" y="338" width="8" height="8" fill="#fff" stroke="#204ecf" stroke-width="2"/>
+
+  <!-- cursor -->
+  <g class="loop cursor">
+    <path d="M330 210 l0 18 5-5 4 9 4-2-4-9 7 0z" fill="#1d2433" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- drawing tablet on desk -->
+  <rect x="226" y="426" width="120" height="16" rx="5" fill="#1d2433"/>
+  <rect x="236" y="428" width="100" height="10" rx="3" fill="#3a4560"/>
+
+  <!-- mug -->
+  <rect x="600" y="404" width="38" height="38" rx="8" fill="#204ecf"/>
+  <path d="M638 412c12 0 12 20 0 20" fill="none" stroke="#204ecf" stroke-width="5"/>
+  <path class="loop steam" d="M612 396c-6-8 6-12 0-20" fill="none" stroke="#9fb2e6" stroke-width="3" stroke-linecap="round"/>
+  <path class="loop steam steam2" d="M626 396c-6-8 6-12 0-20" fill="none" stroke="#9fb2e6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- plant -->
+  <g class="loop leaf">
+    <path d="M668 410c-20-30-10-60 6-72 6 26 4 50-6 72z" fill="#204ecf"/>
+    <path d="M672 410c10-34 30-46 46-46-8 24-24 40-46 46z" fill="#6f8fe8"/>
+    <path d="M668 410c-26-12-38-30-38-48 22 6 36 24 38 48z" fill="#b6c8f6"/>
+  </g>
+  <path d="M652 408h34l-5 34h-24z" fill="#1d2433"/>
+
+  <!-- chair -->
+  <rect x="60" y="300" width="26" height="150" rx="12" fill="#1d2433" transform="rotate(-8 73 375)"/>
+  <rect x="70" y="430" width="120" height="20" rx="10" fill="#1d2433"/>
+  <rect x="122" y="450" width="12" height="80" fill="#3a4560"/>
+  <path d="M92 540h72" stroke="#3a4560" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="92" cy="550" r="7" fill="#1d2433"/><circle cx="164" cy="550" r="7" fill="#1d2433"/>
+
+  <!-- designer (side view, facing the monitor) -->
+  <!-- legs -->
+  <path d="M110 432h96c10 0 16 8 16 16v80h-24v-62h-88z" fill="#1d2433"/>
+  <path d="M198 528h34c6 0 8 10 0 10h-34z" fill="#0f1420"/>
+  <!-- torso -->
+  <path d="M96 330c0-24 18-40 42-40h8c22 0 36 18 36 40v104H100z" fill="#204ecf"/>
+  <!-- back arm (resting) -->
+  <path d="M150 330c10 30 30 60 70 78" fill="none" stroke="#173b9f" stroke-width="20" stroke-linecap="round"/>
+  <!-- head + hair -->
+  <g class="loop head">
+    <rect x="132" y="262" width="20" height="30" rx="8" fill="#e8b591"/>
+    <circle cx="150" cy="236" r="34" fill="#f1c7a5"/>
+    <path d="M118 236c-4-30 16-50 40-48 18 2 28 14 26 24-14 2-30-2-40-10-6 14-14 26-26 34z" fill="#2a2320"/>
+    <circle cx="116" cy="214" r="15" fill="#2a2320"/>
+    <circle cx="176" cy="238" r="2.6" fill="#2a2320" class="loop blink"/>
+    <path d="M182 254c-4 3-9 3-12 1" fill="none" stroke="#b07a5a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- front arm with stylus (moves) -->
+  <g class="loop hand">
+    <path d="M140 318c8 40 34 74 88 96" fill="none" stroke="#2a5be0" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="236" cy="414" r="11" fill="#f1c7a5"/>
+    <path d="M238 420l18-26" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

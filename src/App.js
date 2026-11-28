@@ -6,6 +6,7 @@ import Footer from "./Component/Footer"; import Header from "./Component/Header"
 import './Framework.css';
 import './App.css';
 import './Media.css';
+import ServicePagerevamp from './Pages/ServicePagerevamp.js';
 import HalloweenOfferPopup from "./Component/HalloweenOfferPopup.js"
 const Home = React.lazy(() => import("./Pages/Home"));
 const About = React.lazy(() => import("./Pages/About"));
@@ -46,6 +47,9 @@ const DMUK = React.lazy(() => import("./Pages/DMUK.js"));
 const DMmetaTeam = React.lazy(() => import("./Pages/DMTeamMeta.js"));
 const Newlandingpage = React.lazy(() => import("./Pages/Newlandingpage.js"));
 const CitadelOutsourcingPage = React.lazy(() => import("./Pages/OutsourcingPainPoints.js"));
+const CitadelLanding = React.lazy(() => import("./Pages/MetaaddNove.js"));
+
+
 function App() {
   const location = useLocation();
 useEffect(() => {
@@ -185,7 +189,7 @@ useEffect(() => {
          <Route path="/meet-our-team" element={<MeetOurTeam />} />
      <Route path="/why-ccw" element={<WHYCitadelCoworkers />} />
             <Route path="/pricing" element={<PricingPage />} />
-             <Route path="/uk" element={<UkFiancemetat />} />
+             <Route path="/services/uk" element={<UkFiancemetat />} />
              <Route path="/testimonials" element={<Testimonials />} />
           
                <Route path="/services/dm-landing" element={<DMlanding />} />
@@ -195,7 +199,13 @@ useEffect(() => {
                    <Route path="/services/newlandingpage" element={<Newlandingpage />} />
                     <Route path="/OutsourcingPainPoints" element={<CitadelOutsourcingPage />} />
     <Route path="*" element={<NotFound />} />
+         <Route
+  path="/services/CitadelLanding/"
+  element={<CitadelLanding />}
+/>
       </Routes>
+
+ 
 </Suspense>
 {showFooter && <Footer />}
     

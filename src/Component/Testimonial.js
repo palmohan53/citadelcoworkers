@@ -41,6 +41,23 @@ const Testimonial = ({ serviceTestimonial }) => {
 
   return (
     <>
+   <style>{`
+      .stars img {
+        width: 120px !important;
+      }
+        .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 18px;
+}
+    `}</style>
+
+
+
+
       {hasAcfTitle ? (
         <TestimonialAcfSlider listing={listing} />
       ) : (
@@ -60,33 +77,7 @@ const Testimonial = ({ serviceTestimonial }) => {
                 {listing.slice(0, 7).map((data, index) => (
                   <div key={index}>
                     <div className="contentBx">
-                      <img
-                        src="/images/quote.webp"
-                        alt=""
-                        className="quoteImg"
-                        width="26"
-                        height="19"
-                      />
-
-                      <div
-                        className="testimonialText"
-                        dangerouslySetInnerHTML={{
-                          __html: data?.post_content || "",
-                        }}
-                      />
-
-                      <ul className="listInline">
-                        <li>
-                          <img
-                            src="/images/stars.webp"
-                            alt=""
-                            width="100"
-                            height="14"
-                            className="stars"
-                          />
-                        </li>
-                      </ul>
-
+                      <div className="review-top">
                       <h4>
                         {data?.banner && (
                           <img
@@ -97,6 +88,19 @@ const Testimonial = ({ serviceTestimonial }) => {
                         )}{" "}
                         {data?.post_title}
                       </h4>
+					  </div>
+<div className="stars">
+  <img src="/images/star5.webp" alt="" />
+</div>
+                      <div
+                        className="testimonialText"
+                        dangerouslySetInnerHTML={{
+                          __html: data?.post_content || "",
+                        }}
+                      />
+
+            
+
                     </div>
                   </div>
                 ))}
@@ -352,6 +356,7 @@ color: #00cc83;
   line-height: 1.25;
   color: #111827;
 }
+  
 .acfOutcomeText span {
   font-weight: 800;
   color: #1749d6;

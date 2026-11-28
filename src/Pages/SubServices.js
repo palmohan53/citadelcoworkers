@@ -47,7 +47,12 @@ import ExtraSection from "../Component/Extrasection";
 import DMportfolio from "../Component/DMportfolio";
 import PricingTabs from "../Component/DMHiringTabs";
 import WorkflowSplitecommarce from "../Component/WorkflowSplitecommarce";
+import WhyCitadelRightFit from "../Component/WhyCitadelRightFitcontentwriter";
+import ContentModelComparison from "../Component/ContentWriterModelComparison"
+import WhyChooseCitadel from "../Component/WhyChooseCitadelcontentwriter";
+import CreativeJudgmentSection from "../Component/CreativeJudgmentSection";
 const Steps = React.lazy(() => import('../Component/Steps'));
+
 const Testimonial = React.lazy(() => import('../Component/Testimonial'));
 const ServiceProfile = React.lazy(() => import('../Component/ServiceProfile'));
 
@@ -95,13 +100,17 @@ const [casestudyData , setCasestudyData] = useState({
 const concluding = serviceContent?.[0]?.Concludingtext?.[0] || {};
 
 const concludingText = (concluding?.text || "").trim();
+const concludingDes = (concluding?.des || "").trim();
 const concludingBtnText = (concluding?.buttontext || "").trim();
 const shouldShowServiceBulkContent =
   serviceBulkContent?.status === "success" &&
   Array.isArray(serviceBulkContent?.listing) &&
   serviceBulkContent.listing.length > 0 &&
   (serviceBulkContent.listing[0]?.post_content || "").trim() !== "";
-const shouldShowConcluding = concludingText !== "" || concludingBtnText !== "";
+const shouldShowConcluding =
+  concludingText !== "" ||
+  concludingDes !== "" ||
+  concludingBtnText !== "";
     const contactref = useRef(null);
 const handleScrollClick = () => {
   if (!contactref.current) return;
@@ -632,14 +641,22 @@ const sectionsOrder = currentService?.sectionsOrder || [
 "BrandAssets",
 "SkillsSection",
 "Icondesign",
+"WhyCitadelRightFit"
 ];
 const sectionMap = {
   hero: (
     <section className="innerBanner">
       <div className="innerBannerContent">
-        <h1>{serviceContent[0]?.banner?.[0]?.title}</h1>
-        <p>{serviceContent[0]?.banner?.[0]?.body}</p>
-
+     <h1
+  dangerouslySetInnerHTML={{
+    __html: serviceContent[0]?.banner?.[0]?.title || ""
+  }}
+></h1>
+     <p
+  dangerouslySetInnerHTML={{
+    __html: serviceContent[0]?.banner?.[0]?.body || ""
+  }}
+/>
         <div className="text-center mt-3">
           <button onClick={handleScrollClick} className="colorBtn wideBtn">
             {serviceContent[0]?.banner?.[0]?.buttonText || "Hire Now"}
@@ -734,8 +751,9 @@ const sectionMap = {
             </section>
   ),
 
+
   Services: (
-    <section className="explore" id="servicesSec">
+    <section className="explore " id="servicesSec">
                 <div className="container">
                     <div className="row align-items-center mb-3">
                         <div className="col-md-12 col-12 text-center">
@@ -873,6 +891,11 @@ serviceSection:(  <Suspense fallback={<div className="h-[400px] w-full" />}>
   industries3DImpact: <IndustriesSection />,
   WorkflowSplit: <WorkflowSplit />,
   WorkflowSplitecommarce:<WorkflowSplitecommarce/>,
+WhyCitadelRightFit:<WhyCitadelRightFit data={currentService?.WhyCitadelRightFit} />,
+ContentModelComparison:<ContentModelComparison data={currentService?.ContentModelComparison} />,
+
+  CreativeJudgment: <CreativeJudgmentSection />,
+WhyChooseCitadel:<WhyChooseCitadel data={currentService?.WhyChooseCitadel} />,
 Serviceconent:(    <Suspense fallback={<div className="h-[400px] w-full" />}>
                 <Steps serviceSection={serviceSection} />
             </Suspense>),
@@ -1197,6 +1220,10 @@ ConcludingSec:(  <section className="bottomCon">
             <b>{concludingText || "Hire Now"}</b>
           </h2>
 
+          {concludingDes && (
+            <p>{concludingDes}</p>
+          )}
+
         <button onClick={handleScrollClick} className="colorBtn wideBtn">
   {concludingBtnText || "Send Your Requirement"}
 </button>
@@ -1232,8 +1259,19 @@ ConcludingSec:(  <section className="bottomCon">
             <section className="innerBanner">
                 {/* <img src="/images/service-banner.jpg" alt=""/> */}
                 <div className="innerBannerContent">
-                    <h1>{serviceContent[0]?.banner[0]?.title}</h1>
-                    <p>{serviceContent[0]?.banner[0]?.body}</p>
+                  <h1
+  dangerouslySetInnerHTML={{
+    __html: serviceContent[0]?.banner?.[0]?.title || ""
+  }}
+></h1>
+                    
+
+
+<p
+  dangerouslySetInnerHTML={{
+    __html: serviceContent[0]?.banner?.[0]?.body || ""
+  }}
+></p>
                   <div className="text-center mt-3">
    <button onClick={handleScrollClick} className="colorBtn wideBtn">
   {serviceContent[0]?.banner[0]?.buttonText || "Hire Now"}
@@ -1242,58 +1280,68 @@ ConcludingSec:(  <section className="bottomCon">
                 </div>
                 <div className="bannerOvelay"></div>
             </section>
-            <section className="explore">
-                <div className="container">
-                    <div className="row align-items-center mb-3">
-                        <div className="col-md-12 col-12 text-center">
-                            <div className="sectionHeading">
-                                <h2>{serviceContent[0]?.clientsNumberHeading[0]?.title}</h2>
-                                   <h4>{serviceContent[0]?.clientsNumberHeading[0]?.body}</h4>
-                            </div>
-                        </div>
-                        <div className="col-md-12">
-                            <div className="clientNum">
-                                
-                     {serviceContent[0]?.clientsNumber.map((data, index) => {
+            
+    
 
-  // ✅ Extract prefix ($, ₹ etc.), number, suffix (M, K, +, % etc.)
-  const match = data.body?.match(/^([^0-9]*)([\d,.]+)(.*)$/);
-
-  const prefix = match ? match[1] : "";
-  const numberOnly = match
-    ? parseFloat(match[2].replace(/,/g, ""))
-    : 0;
-  const suffix = match ? match[3] : "";
-
-  const hasDecimal = String(numberOnly).includes(".");
-
-  return (
-    <div className="clientBx" key={index}>
-      <div className="client-icon">
-        <img src={data.imageUrl} alt={data.title} />
+   
+<section className="explore ghgg">
+  <div className="container">
+    <div className="row align-items-center mb-3">
+      <div className="col-md-12 text-center">
+        <div className="sectionHeading">
+          <h2>{serviceContent[0]?.clientsNumberHeading[0]?.title}</h2>
+          <h4>{serviceContent[0]?.clientsNumberHeading[0]?.body}</h4>
+        </div>
       </div>
 
-      <p>
-        {prefix}
-        <CountUp
-          start={0}
-          end={numberOnly}
-          duration={1}
-          separator=","
-          decimals={hasDecimal ? 1 : 0}
-        />
-        {suffix}
-      </p>
+      <div className="col-md-12">
+        <div className="clientNum">
 
-      <h3>{data.title}</h3>
-    </div>
-  );
-})}
-                            </div>
-                        </div>
-                    </div>
+          {serviceContent[0]?.clientsNumber.map((data, index) => {
+
+            const match = data.body?.match(/^([^0-9]*)([\d,.]+)(.*)$/);
+
+            const prefix = match ? match[1] : "";
+            const numberOnly = match
+              ? parseFloat(match[2].replace(/,/g, ""))
+              : 0;
+            const suffix = match ? match[3] : "";
+
+            const hasDecimal = match ? match[2].includes(".") : false;
+
+            return (
+              <div className="clientBx" key={index}>
+
+                <div className="client-icon">
+                  <img src={data.imageUrl} alt={data.title} />
                 </div>
-            </section>
+
+                <div className="client-content">
+                  <p>
+                    {prefix}
+                    <CountUp
+                      start={0}
+                      end={numberOnly}
+                      duration={1.5}
+                      separator=","
+                      decimals={hasDecimal ? 1 : 0}
+                    />
+                    {suffix}
+                  </p>
+
+                  <h3>{data.title}</h3>
+                </div>
+
+              </div>
+            );
+          })}
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
      
             <section className="explore" id="servicesSec">
                 <div className="container">
@@ -1618,6 +1666,10 @@ Every professional screened, tested, and matched to fit your team's exact needs
           <h2 className="mb-4">
             <b>{concludingText || "Hire Now"}</b>
           </h2>
+
+          {concludingDes && (
+            <p>{concludingDes}</p>
+          )}
 
         <button onClick={handleScrollClick} className="colorBtn wideBtn">
   {concludingBtnText || "Send Your Requirement"}

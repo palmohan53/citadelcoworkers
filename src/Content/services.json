@@ -912,13 +912,114 @@
         {
             "categoryUrl": "hire-content-writers",
             "categoryName": "Content Writers",
-            "pageMetaTitle": "Hire Content Writers in India",
-            "pageMetaContent": "Transform Your Content Strategy with Engaging, Optimized Writing Solutions",
+            "pageMetaTitle": "Outsource Content Writing to India",
+            "pageMetaContent": "Hire content writers to create SEO blogs, website content and engaging copy while you outsource content writing to India for reliable, dedicated writing support.",
+			 "useDynamicSections": true,
+			          "sectionsOrder": [
+    "hero",
+     "number",
+	 
+"Services",
+   "TeamSection",
+     "ToolsSection",
+	 "WhyCitadelRightFit",
+	 "ContentModelComparison",
+	 "WhyChooseCitadel",
+	 "Testimonial",
+
+ 	
+
+      
+
+
+ "ContactForm",
+    "faq",
+    "Icondesign",
+     "ConcludingSec"
+  ],
+            "ContentModelComparison": {
+                "title": "Which Content Model Fits Your Team?",
+                "description": "Most content writing outsourcing companies sell output by the piece. That suits one-off projects, but it rarely produces a writer who knows your brand.",
+                "headers": ["Compare", "In-house hire", "Freelance marketplace", "Per-piece service", "Citadel Coworkers writer"],
+                "rows": [
+                    ["Who writes", "One employee", "Different people each time", "Assigned per order", "One dedicated writer who learns your brand"],
+                    ["Voice consistency", "High", "Varies", "Medium", "High, built through onboarding"],
+                    ["Management effort", "High", "Medium to high", "Low to medium", "Low, with our support"],
+                    ["Continuity", "You re-hire", "You start again", "Reassigned", "Your writer is replaced without any added price"],
+                    ["Scaling", "Slow", "Fast", "Fast", "Add hours or writers as needed"]
+                ]
+            },
+            "WhyChooseCitadel": {
+                "title": "Why Businesses Choose Citadel Coworkers",
+                "description": "We build dedicated remote teams that work alongside yours, in your tools and to your standards. Our writers are based in India, and <a href=\"https://www.citadelcoworkers.com/contact-us\">offshore content writing</a> works best as a partnership, with clear overlap hours, shared tools and a named contact.",
+                "items": [
+                    {
+                        "title": "People who fit",
+                        "description": "We find the right writer for your role, topic and culture. Screening, samples and a clear brief help to guarantee the person you meet understands your sector, audience and expectations right away.",
+                        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21v-1a6 6 0 0 1 12 0v1\"/><path d=\"m16 11 2 2 4-4\"/></svg>"
+                    },
+                    {
+                        "title": "Teams that integrate",
+                        "description": "Your writer lives in your tools and routines, from shared docs to content schedules and approval stages. They are respectful of your restrictions and talk on your time, so it all seems seamless.",
+                        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></svg>"
+                    },
+                    {
+                        "title": "Support that stays",
+                        "description": "We stay involved after onboarding. Your <a href=\"https://www.citadelcoworkers.com/\">Citadel Coworkers</a> contact handles feedback, escalation and continuity, so when priorities, volumes or people change, your content keeps moving and you are never stranded.",
+                        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><path d=\"m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9\"/></svg>"
+                    },
+                    {
+                        "title": "Flexible growth",
+                        "description": "Start with one writer, then add hours, writers or formats as results come in. You scale up or down without rehiring, retraining or restarting your briefing each time needs change.",
+                        "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M15 7h6v6\"/></svg>"
+                    }
+                ]
+            },
+            "WhyCitadelRightFit": {
+                "title": "Why Citadel Coworkers Is the Right Fit",
+                "description": "Teams that <a href=\"https://www.citadelcoworkers.com/contact-us\">outsource content writing services</a> need more than a supply of words. They need fit, onboarding, quality and continuity. Here is how we answer each challenge, and why it works.",
+                "challengeLabel": "Challenge",
+                "solutionLabel": "How Citadel Coworkers solves it",
+                "benefitLabel": "Why it works",
+                "challenges": [
+                    {
+                        "title": "Brand voice drift",
+                        "solution": "One dedicated writer, briefed on your voice, audience and examples during onboarding.",
+                        "benefit": "A writer who works only on your content learns once and applies it every week."
+                    },
+                    {
+                        "title": "Uneven quality",
+                        "solution": "Screening before matching, a style guide per account and editorial review before delivery.",
+                        "benefit": "Quality becomes a process with checkpoints, not a hope."
+                    },
+                    {
+                        "title": "Management burden",
+                        "solution": "We handle matching, onboarding and escalation. You give direction and sign-off.",
+                        "benefit": "Your time goes on decisions, not chasing."
+                    },
+                    {
+                        "title": "Missed deadlines",
+                        "solution": "Agreed hours and overlap windows, with backup cover.",
+                        "benefit": "Capacity is committed to you, not shared across a queue."
+                    },
+                    {
+                        "title": "Confidentiality",
+                        "solution": "NDA from day one, plus access controls, approved tools and IP terms in writing.",
+                        "benefit": "Rules are agreed before the first draft."
+                    },
+                    {
+                        "title": "No continuity",
+                        "solution": "Account support and a replacement and handover process.",
+                        "benefit": "A departure becomes a handover, not a restart."
+                    }
+                ]
+            },
             "banner":[
                     {
                         "imageUrl": "images/aggregate.png",
-                        "title": "Hire Content Writers in India",
-                        "body": "Transform Your Content Strategy with Engaging, Optimized Writing Solutions - Starts at USD 7/Hour."
+                        "title": "Hire <span>Content Writers</span> in India",
+                        "body": "Citadel Coworkers provides you with a dedicated writer, gets them up to speed on your brand and process, and stays with you to ensure quality remains high as you develop. - <span>Starts at USD 7/Hour.</span>",
+						 "buttonText": "Hire Content Writers "
                     }
                 ],
 				 "Contacttext":[
@@ -927,15 +1028,18 @@
                "heading":" Content Writers"
             }
 			],
+			
+		
+
             "serviceHeading":[
                     {
-                        "title": "Comprehensive Content Writing Services",
-                        "body": "From SEO-driven Website Copy to Engaging Blogs - We’ve Got You Covered."
+                        "title": "360° Comprehensive Content Writing Services",
+                        "body": "From SEO-driven website copy to engaging blogs, you can outsource copywriting services to a writer who already knows your offer, audience and tone."
                     }
                 ],
             "clientsNumberHeading":[
                     {
-                        "title": "Empower Your Brand with Professional Content Writing Services"                    }
+                        "title": "Numbers That Define Our Content Writing Services"                    }
                 ],
             "clientsNumber":[
                    
@@ -962,8 +1066,8 @@
                 ],
             "faq":[
                     {
-                        "title": "01. Do your writers help optimize content for voice search?",
-                        "body": "Absolutely. Our writers understand the nuances of voice search optimization and create conversational, question-based content designed to match voice query patterns. They incorporate long-tail keywords and natural language phrases to enhance your visibility in voice search results."
+                        "title": "01. Do your writers use AI?",
+                        "body": "They use fit-for-purpose tools for research, editing and repeatable tasks, and they review and own every output. If you prefer limited or no AI use, we follow your policy."
                     },
                     {
                         "title": "02. Can your writers provide legally compliant content for regulated industries?",
@@ -1022,10 +1126,27 @@
                     "body": "Hire content writers skilled in multiple domains and industries like healthcare, finance, technology, etc. These content enthusiasts truly understand the nuances of your sector and draft content that builds a strong connection with your audience to boost engagement and credibility."
                 }
             ],
+			   "icontextdesignheading": [
+    {
+      "title": "How We Keep Your Content Original, Accurate and On-Brand",
+      "body": "Content only earns trust when it is original, accurate and unmistakably yours. <a href=\"https://www.citadelcoworkers.com/\">Citadel Coworkers</a>  builds quality checks into every stage of the work, so you receive content that is ready to publish, not ready to rewrite.",
+      "centerImageUrl": "/images/image (76).webp"
+    }
+  ],
+  "icontextdesign": [
+    { "imageUrl": "", "body": "Every writer is screened on research, grammar and subject knowledge before joining your account" },
+    { "imageUrl": "", "body": "A brief and style guide for your brand keeps voice, terminology and examples consistent from the very first draft" },
+    { "imageUrl": "", "body": "Every deliverable is checked for plagiarism before it reaches you" },
+    { "imageUrl": "", "body": "Facts, figures and sources are verified by your writer, with references shared so your team can check them" },
+    { "imageUrl": "", "body": "AI tools are used only where you allow them, and your writer reviews, edits and stays accountable for every word" },
+    { "imageUrl": "", "body": "Defined revision rounds and regular feedback reviews help quality improve over time" }
+	
+  ],
              "Concludingtext":[
             {
-               "text": "Outsource Your Content Writing & Join Entrepreneurs and Global Brands in Creating Copy That Drives 100× Social Growth & Millions in Engagement",
-			   "buttontext":""
+               "text": "Ready to Add a Writer to Your Team?",
+               "des":"Tell us what you publish and where it stalls.",
+			   "buttontext":"Send Your Requirements"
             }
         ]
         },
@@ -3818,19 +3939,123 @@
             "categoryName": "Graphic Designing",
             "pageMetaTitle": "Remote Graphic Designer in India ",
             "pageMetaContent": "Hire trained remote Graphic Designer in India  just $8/hour.",
+			  "useDynamicSections": true,
+			    "sectionsOrder": [
+  "hero",
+    "number",
+	
+    "Services",
+     "TeamSection",
+
+	"portfolioItems",
+     "WhyCitadelRightFit",
+     "CreativeJudgment",
+     "ContentModelComparison",
+     "WhyChooseCitadel",
+
+       "Testimonial",
+
+
+        "faq",
+		  "ContactForm",
+		  
+   "Blogs",
+
+	  "Icondesign",
+    "FeaturedInMarquee",
+  "ConcludingSec"
+  ],
+  "ContentModelComparison": {
+    "title": "Build the Visual Foundation That Drives Market Recognition",
+    "description": "Most graphic design outsourcing companies sell tasks, not continuity. Traditional models make you trade off quality, cost and speed. Citadel Coworkers is built to balance all three through a dedicated designer and ongoing support.",
+    "headers": ["Core Pillar", "Traditional agency", "Independent freelancer", "Citadel Coworkers"],
+    "rows": [
+        ["Strategic brand thinking", "Often prioritises aesthetics, with heavy process for small requests.", "Usually task-oriented, with brand drift over time.", "One designer works from your design system and guidelines, with account support behind them."],
+        ["Speed and delivery", "Management overhead can stretch small jobs into weeks.", "Availability varies and delays can disrupt launches.", "Agreed hours and overlap windows, with backup cover."],
+        ["Specialised expertise", "New disciplines often mean new retainers.", "Generalists who may struggle with specialist work.", "Matched by category, from packaging to motion to data-rich desks."],
+        ["Continuity", "Accounts get reassigned.", "Knowledge leaves with the freelancer.", "Your designer is replaced without any added price."],
+        ["AI use", "Rarely disclosed.", "Unclear and varies by person.", "Used where it adds value, always reviewed by the designer and aligned with your policy."]
+    ]
+},
+  "WhyChooseCitadel": {
+      "title": "What You Receive With Every Project",
+      "description": "Finished design is more than a picture. Every delivery should be ready to use.",
+      "items": [
+          {
+              "title": "Source files",
+              "description": "You receive editable source files in formats you agree on, such as Adobe, Figma or Canva files, organised in shared folders. Your team can update, resize or reuse any assets later without starting again or depending on the original designer.",
+              "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M9 13h6M12 10v6\"/></svg>"
+          },
+          {
+              "title": "Export-ready assets",
+              "description": "Every asset is exported with the right sizes, colour modes and resolutions for web, social, print and presentations. Your printer, developer or ad platform receives files that work the first time, saving you from rework, resizing and avoidable launch delays.",
+              "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2\"/></svg>"
+          },
+          {
+              "title": "Brand and accessibility checks",
+              "description": "Each piece is checked against your brand guidelines before it reaches you, covering logo use, colours, typography, colour contrast and legibility. This keeps delivery consistent, readable and inclusive, so your team can approve it with confidence instead of fixing details.",
+              "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"/><path d=\"m8.5 12 2.5 2.5 4.5-5\"/></svg>"
+          },
+          {
+              "title": "Clear usage rights",
+              "description": "Ownership terms and licences for fonts, images and any AI-assisted material are stated in writing before work begins. You know exactly what you can use, where and for how long, which protects your brand from costly legal surprises later on.",
+              "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7\"/><path d=\"M14 3v5h5\"/><path d=\"M19 8v3\"/><path d=\"M8 9h3M8 13h5M8 17h3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><path d=\"m16.5 18.5-1 3 2.5-1 2.5 1-1-3\"/></svg>"
+          }
+      ]
+  },
+  "WhyCitadelRightFit": {
+    "title": "Why Citadel Coworkers Is the Right Fit",
+    "description": "If you <a href=\"https://www.citadelcoworkers.com/contact-us\">outsource graphic design services</a>, you need more than files delivered. You need the right fit, a working design system, quality checks and continuity. Here is how we answer each challenge, and why it works.",
+    "challengeLabel": "Challenge",
+    "solutionLabel": "How Citadel Coworkers solves it",
+    "benefitLabel": "Why it works",
+    "challenges": [
+        {
+            "title": "Brand drift",
+            "solution": "A dedicated designer works from your brand guidelines, templates and component library from day one.",
+            "benefit": "One person applying one system keeps every channel consistent."
+        },
+        {
+            "title": "Unreliable fit",
+            "solution": "Portfolio-led matching to your category and style, with a trail of real work.",
+            "benefit": "You judge the work before you commit."
+        },
+        {
+            "title": "Revision loops",
+            "solution": "A structured brief, a named contact and a defined feedback rhythm.",
+            "benefit": "Clear input at the start means fewer rounds at the end."
+        },
+        {
+            "title": "AI risk",
+            "solution": "AI supports exploration and repetitive production. Designers direct, refine and approve every output and follow your AI policy.",
+            "benefit": "You gain speed without losing brand control or accountability."
+        },
+        {
+            "title": "Unusable files",
+            "solution": "Source files, export-ready formats, correct colour modes and print preflight are standard.",
+            "benefit": "Assets are ready for your printer, developer or ad platform."
+        },
+        {
+            "title": "No continuity",
+            "solution": "Account support and a replacement and handover process.",
+            "benefit": "A departure becomes a handover, not a restart."
+        }
+    ]
+},
+			  
             "banner":[
                     {
                         "imageUrl": "images/aggregate.png",
-                        "title": "Hire Graphic Designer from India",
-                        "body": "Build a stronger visual identity with offshore graphic designers specializing in brand-aligned, scalable design- Starts at USD 8/Hour.",
-                        "buttonText": "Hire Now"
+                        "title": "Hire <span>Graphic Designer</span> from India",
+                        "body": "Design your brand’s visual identity with scalable design using enhanced workflows and human inspection,- <span>Starts at USD 8/Hour.</span>",
+                        "buttonText": "Find My Designer"
                         
                     }
                 ],
             "serviceHeading":[
                     {
                         "title": "360° Design Services Crafted for Maximum Brand Impact",
-                        "body": "Every moment your brand lacks visual clarity you lose attention. Professional graphic design isn’t a luxury, it’s the difference between being remembered and being ignored. "
+                        "body": "Every moment your brand lacks visual clarity, you are losing attention. We provide graphic design services in India, including brand, marketing, print, packaging and presentation work. All based on one uniform visual system."
                     }
                 ],
             "clientsNumberHeading":[
@@ -3863,25 +4088,29 @@
                     }
                 ],
             "faq":[
+			  {
+                        "title": "01. Do your designers use AI?",
+                        "body": "Yes, where it adds value. Our designers use AI tools for concept exploration and repetitive production, then review, refine and approve every output against your brand guidelines. They stay accountable for the final work and we follow your AI policy. "
+                    },
                     {
-                        "title": "01. How does the final approval procedure work?",
+                        "title": "02. How does the final approval procedure work?",
                         "body": "The approval process is organized: your designer sends you work at certain points and you give them input. We won't move on to the next step (or ultimate delivery) unless we get your clear written approval. This makes sure that the creative process is absolutely safe for you."
                     },
                     {
-                        "title": "02. How do cycles of feedback and changes work?",
+                        "title": "03. How do cycles of feedback and changes work?",
                         "body": "Every project has planned review stages with explicit goals for what needs to be done. You give feedback in the way that works best for you, whether that's by writing comments, making videos, marking up PDFs or making live calls. Your designer makes adjustments in a planned way, explains their reasoning when needed and keeps making improvements until you are happy with the final product. Your engagement model includes revision cycles at no extra cost."
                     },
                     {
-                        "title": "03. How do you make sure that the quality of the work always meets our brand's high standards?",
+                        "title": "04. How do you make sure that the quality of the work always meets our brand's high standards?",
                         "body": "Quality assurance is not simply a guarantee; it's a key part of how we do business. We assign a specific Team Lead whose job is to make sure that all work meets the original requirement and your brand guide. Also, before a design gets to you, it is evaluated against an internal quality scorecard. This makes sure that the final products are always ready to be printed and optimized for digital use."
 
                     },
                     {
-                        "title": "04. Can my designer work directly with my in-house teams, like Marketing or Development?",
+                        "title": "05. Can my designer work directly with my in-house teams, like Marketing or Development?",
                         "body": "Yes, our standard model is for everything to work together smoothly. Your offshore graphic designer works with your internal personnel and uses the communication and project management platforms you like, such as Slack, Asana and Teams. They are set up to work directly with your marketing managers on ad creatives. "
                     },
                     {
-                        "title": "05. Are your designers able to work on both digital and print design projects?",
+                        "title": "06. Are your designers able to work on both digital and print design projects?",
                         "body": "Yes, the graphic design outsourcing companies we partner with have designers who are adept at making things seem nice in both print and digital form. They know what each type of media needs in terms of technology, including the variations between RGB and CMYK color spaces, the resolution needs, the bleed specs, how to get files ready for different printing processes and how to make files work better on different platforms. One designer can handle all of your design demands across all media."
                     }
 					
@@ -3896,25 +4125,25 @@
         "bottomServices":[
                 
 				 {
-                    "title": "Brand Consistency",
-                    "body": "When you outsource graphic design services through Citadel, you get designers who create and keep up with full design systems. They make sure that every email, social media post, presentation and product package uses the same visual language. "
+                    "title": "",
+                    "body": ""
                 },
                 {
-                    "title": "Conversion Optimized",
-                    "body": "Our offshore graphic design services connect you with designers trained in attention architecture. They use size, color, contrast and white space to guide eyes exactly where you need them. Call-to-action buttons get noticed, key messages get read."
+                    "title": "",
+                    "body": ""
                 },
                 {
-                    "title": "Psychology Backed ",
-                    "body": "When you hire an expert graphic designer through our network, they make sure every decision in psychological principles like what color associations trigger intended emotions, typography choices that affect perceived credibility, and compositional balance that feels trustworthy."
+                    "title": " ",
+                    "body": ""
                 },
                 {
-                    "title": "Production-Ready",
-                    "body": "Our graphic design services in India include designers who understand production requirements across all media. They make print files that pass preflighting, export online images that load quickly and provide printers, developers and production teams all the information they need to carry out your vision exactly as you planned."
+                    "title": "",
+                    "body": ""
                 }
 				,
                 {
-                    "title": "Scalable Designs",
-                    "body": "When you hire professional graphics designers, they don't just develop things; they also build systems. They create templates that speed up future production, component libraries that make sure everything is the same, style guides that help internal teams work together and scalable frameworks that grow with your organization."
+                    "title": "",
+                    "body": ""
                 }
             ],
             
@@ -3926,10 +4155,26 @@
 			    "heading":" Graphic Designers"
             }
         ],
+		 "icontextdesignheading": [
+    {
+      "title": "Why Businesses Choose Citadel Coworkers ",
+      "body": "Businesses want design that stays on-brand and ready to use, not a pool of freelancers who need re-briefing every time. Citadel Coworkers gives growing brands dedicated designers from India, with the structure, support and accountability that a consistent brand needs",
+      "centerImageUrl": "/images/graphic-designer-at-work.svg"
+    }
+  ],
+  "icontextdesign": [
+    { "imageUrl": "/images/icon1.png", "body": "Portfolio-matched designers, chosen for your category, style and culture, so the right person starts on day one" },
+    { "imageUrl": "/images/icon2.png", "body": "Dedicated designers who learn your brand once, without agency retainers or a different freelancer on every project" },
+    { "imageUrl": "/images/icon3.png", "body": "Every designer signs an NDA before any access to your files is shared" },
+    { "imageUrl": "/images/icon4.png", "body": "A replacement and handover process steps in if your designer is on leave or moves on, so work never stalls" },
+    { "imageUrl": "/images/icon6.png", "body": "One named account contact owns your engagement end to end, handling feedback and escalating concerns quickly" },
+    { "imageUrl": "/images/icon5.png", "body": "AI speeds up exploration, while a designer reviews every output against your brand rules" }
+  ],
          "Concludingtext":[
             {
-               "text": "Hire Your Dedicated Graphic Designer & Join Global Businesses That Have Created Logos Boosting Brand Recognition by 40% and Achieving Millions in Reach",
-			   "buttontext":"Hire Graphic Designer Now"
+               "text": "Give Your Brand the Designer It Deserves",
+			   "des":"Share your backlog, your brand and your deadlines. We will build the right design support around them, from one designer to a full creative team.",
+			   "buttontext":"Build My Design Team"
             }
         ]
         
@@ -8315,8 +8560,8 @@
         {
             "categoryUrl": "hire-community-manager",
             "categoryName": "Community Management",
-            "pageMetaTitle": "Hire A Community Manager In India",
-            "pageMetaContent": "Build thriving brand communities to drive engagement and retain loyal audiences with dedicated community management professionals—starting at $7/hour.",
+            "pageMetaTitle": "Hire a Community Manager in India | Community Management",
+            "pageMetaContent": "Hire a community manager in India for expert community management, member engagement, moderation and brand community growth.",
            "useDynamicSections": true,
             "name": "Community Management",
            "sectionsOrder": [
@@ -8534,6 +8779,3 @@
 		
     ]
 }
-
-		
-		
