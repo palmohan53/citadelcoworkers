@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 
@@ -64,43 +64,93 @@ useEffect(() => {
   }, [slug]);
 
   /* =====================
-     SEO: TITLE + META DESCRIPTION
-     (API wale HTML ke <title> / <meta> ko document head mein lagata hai)
+     SEO: <head> TAGS
+     post_content ke andar jo SEO tags hain (title, meta description, canonical,
+     robots, Open Graph, Twitter, JSON-LD schema) unhe page ke <head> mein lagata hai.
+     API alag fields bheje (meta_title / meta_description / canonical_url) to wo pehle use honge.
+     Canonical na mile to current page URL canonical ban jata hai.
   ===================== */
+  const SEO_SELECTOR = [
+    "title",
+    'meta[name="description"]',
+    'meta[name="robots"]',
+    'link[rel="canonical"]',
+    'meta[property^="og:"]',
+    'meta[name^="twitter:"]',
+    'script[type="application/ld+json"]',
+  ].join(",");
+
+  // page par dikhane wala HTML — SEO tags hata kar (wo <head> mein jayenge, body mein nahi)
+  const bodyHtml = useMemo(() => {
+    if (!caseItem?.post_content) return "";
+    const doc = new DOMParser().parseFromString(caseItem.post_content, "text/html");
+    doc.querySelectorAll(SEO_SELECTOR).forEach((el) => el.remove());
+    return doc.head.innerHTML + doc.body.innerHTML; // <style> waghera bache rehte hain
+  }, [caseItem]);
+
   useEffect(() => {
     if (!caseItem?.post_content) return;
 
     const doc = new DOMParser().parseFromString(caseItem.post_content, "text/html");
-
-    // Agar API alag fields bhejti hai (jaise Yoast), to pehle wo use honge
-    const title =
-      caseItem.meta_title ||
-      doc.querySelector("title")?.textContent?.trim();
-    const description =
-      caseItem.meta_description ||
-      doc.querySelector('meta[name="description"]')?.getAttribute("content");
+    const added = [];      // naye tags (unmount par hata denge)
+    const restored = [];   // site ke purane tags jinki value badli (unmount par wapas)
 
     const prevTitle = document.title;
+    const title = caseItem.meta_title || doc.querySelector("title")?.textContent?.trim();
     if (title) document.title = title;
 
-    let meta = document.querySelector('meta[name="description"]');
-    const prevDesc = meta ? meta.getAttribute("content") : null;
-    let created = false;
-
-    if (description) {
-      if (!meta) {
-        meta = document.createElement("meta");
-        meta.setAttribute("name", "description");
-        document.head.appendChild(meta);
-        created = true;
+    // ek tag set karo: head mein pehle se ho to value update, warna naya banao
+    const setTag = (tag, matchAttr, matchVal, valueAttr, value) => {
+      if (!value) return;
+      let el = document.head.querySelector(`${tag}[${matchAttr}="${matchVal}"]`);
+      if (el) {
+        restored.push([el, valueAttr, el.getAttribute(valueAttr)]);
+      } else {
+        el = document.createElement(tag);
+        el.setAttribute(matchAttr, matchVal);
+        document.head.appendChild(el);
+        added.push(el);
       }
-      meta.setAttribute("content", description);
-    }
+      el.setAttribute(valueAttr, value);
+    };
+
+    // meta description
+    setTag("meta", "name", "description", "content",
+      caseItem.meta_description ||
+      doc.querySelector('meta[name="description"]')?.getAttribute("content"));
+
+    // robots
+    setTag("meta", "name", "robots", "content",
+      doc.querySelector('meta[name="robots"]')?.getAttribute("content"));
+
+    // canonical (fallback: current URL bina ?query / #hash)
+    const canonical =
+      caseItem.canonical_url ||
+      doc.querySelector('link[rel="canonical"]')?.getAttribute("href") ||
+      window.location.origin + window.location.pathname;
+    setTag("link", "rel", "canonical", "href", canonical);
+
+    // Open Graph + Twitter
+    doc.querySelectorAll('meta[property^="og:"]').forEach((m) =>
+      setTag("meta", "property", m.getAttribute("property"), "content", m.getAttribute("content")));
+    doc.querySelectorAll('meta[name^="twitter:"]').forEach((m) =>
+      setTag("meta", "name", m.getAttribute("name"), "content", m.getAttribute("content")));
+
+    // JSON-LD schema
+    doc.querySelectorAll('script[type="application/ld+json"]').forEach((s) => {
+      const el = document.createElement("script");
+      el.type = "application/ld+json";
+      el.text = s.textContent;
+      el.setAttribute("data-case-study-seo", "");
+      document.head.appendChild(el);
+      added.push(el);
+    });
 
     return () => {
       document.title = prevTitle;
-      if (created) meta?.remove();
-      else if (meta && prevDesc !== null) meta.setAttribute("content", prevDesc);
+      added.forEach((el) => el.remove());
+      restored.forEach(([el, attr, val]) =>
+        val === null ? el.removeAttribute(attr) : el.setAttribute(attr, val));
     };
   }, [caseItem]);
 
@@ -326,10 +376,10 @@ useEffect(() => {
   ===================== */
   return (
     <div className="case-single">
-      {caseItem?.post_content && (
+      {bodyHtml && (
         <div
           dangerouslySetInnerHTML={{
-            __html: caseItem.post_content,
+            __html: bodyHtml,
           }}
         />
       )}

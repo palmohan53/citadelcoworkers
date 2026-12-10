@@ -350,6 +350,28 @@ const globalLocations = [
 ];
 const clients = [
   {
+    id: 101,
+    name: "Sophia",
+    role: "",
+    tag: "",
+    sub: "",
+    quote: `Growing an e-commerce business takes more than just great products. It requires the right marketing team to keep everything moving. Sophia wanted to strengthen her online presence, but managing SEO, paid campaigns, and content marketing internally was becoming challenging. In this testimonial, she shares how hiring three dedicated marketing professionals through Citadel Coworkers helped her streamline marketing activities, bring better organization to her efforts, and free up more time to focus on growing her business.`,
+    title: `"The Right People Focusing on the Right Areas" – Sophia's Experience with Citadel Coworkers`,
+    video: "/images/Shopiea.mp4",
+    poster: "/images/Thubnail (1) (1).webp",
+  },
+  {
+    id: 102,
+    name: "Daniel Robert",
+    role: "",
+    tag: "",
+    sub: "",
+    quote: `Keeping up with SEO while running a real estate business can be challenging without dedicated support. Daniel wanted to improve his website's organic visibility but needed someone who could consistently manage SEO and take ownership of the process. That's when he connected with Yashveer through Citadel Coworkers. In this testimonial, Daniel shares how dedicated SEO support across keyword research, on-page optimization, performance tracking, and opportunity identification has brought more structure to his marketing efforts.`,
+    title: `"Now We Have Someone Dedicated to Growing Our Organic Visibility" – Daniel's Review of Citadel Coworkers`,
+    video: "/images/daniel.mp4",
+    poster: "/images/da.webp",
+  },
+  {
     id: 1,
     name: "Laura Katsiotis",
     role: "",
@@ -410,7 +432,7 @@ const clients = [
     poster: "/images/Kelsey Yates.webp",
   },
    {
-    id: 5,
+    id: 6,
     name: "Tracy  and Keira Hao",
     role: "",
     tag: "",
@@ -771,7 +793,8 @@ const testimonialSettings = {
 };
 export default function Testimonials() {
     const { data:serviceTestimonial } = useQuery("testimonial", getTestimonial);
-  const [active, setActive] = useState(3);
+  const FEATURED_INDEX = 0; // 👉 "clients" list ka pehla video = Featured (page khulte hi upar yahi chalega)
+  const [active, setActive] = useState(FEATURED_INDEX);
   const [activeIndex, setActiveIndex] = useState(0);
   const [zooming, setZooming] = useState(true);
   const [showCard, setShowCard] = useState(false);
@@ -1050,13 +1073,14 @@ avatarColor:"#94856f",
 </video>
           
 
-            <div style={styles.videoBadge}>
-            
-              <div>
-            
-           
+            {active === FEATURED_INDEX && (
+              <div style={styles.videoBadge} className="featured-video-badge">
+                <span style={styles.videoBadgeIcon}>
+                  <Play size={10} color="#204ecf" />
+                </span>
+                <p style={styles.videoBadgeTitle}>Featured</p>
               </div>
-            </div>
+            )}
 
             <div style={styles.videoContent}>
               <div>
@@ -1152,12 +1176,15 @@ avatarColor:"#94856f",
             display: "block",
           }}
         />
+        {i === FEATURED_INDEX && (
+          <span className="client-featured-tag">Featured</span>
+        )}
       </button>
 
     </div>
   ))}
 </div>
-        
+
         </div>
       </div>
       </section>
@@ -1254,6 +1281,28 @@ avatarColor:"#94856f",
         <button class="cs-btn"><a href="/contact-us">Talk To Our Team →</a></button></div></section>
       {/* Small responsive tweak + slick slide height fix (kept minimal & scoped) */}
       <style>{`
+      /* Featured label: grid ke pehle card par */
+      .client-featured-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #204ecf;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(32, 78, 207, .35);
+}
+      /* Featured badge: upar wale bade video par */
+      .featured-video-badge p {
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: 12px !important;
+}
       .section-title h2 {
     font-size: 42px;
     font-weight: bold;
@@ -2052,6 +2101,9 @@ section.text-cases .result-image {
 .global-testimonial-heading h1 { font-size:40px; letter-spacing:-1px; }.global-testimonial-heading p { font-size:14px; }.global-map-wrapper { height:470px; }.global-map-wrapper.is-zooming { transform:translateY(5px) scale(1.065); }.global-testimonial-card { width:300px; padding:20px; }.global-testimonial-card .testimonial-text { font-size:13px; }.location-label { padding:7px 9px; font-size:11px; } }
         @media (max-width: 768px) {
           .wol-main-grid { grid-template-columns: 1fr !important; }
+          /* Our Clients — mobile par ek row me 2 cards */
+          .clients-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+          .clients-grid .client-grid-item button { margin-top: 0 !important; }
      
         .slick-slide { height: auto; }
         .slick-slide > div { height: 100%; }

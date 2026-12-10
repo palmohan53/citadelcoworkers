@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Slider from "react-slick";
 
 // slick CSS
@@ -6,6 +6,18 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 export const testimonials = [
+  {
+    img: "/images/Thubnail (1) (1).webp",
+    name: "Shopiea",
+    role: "Business Owner",
+    video: "/images/Shopiea.mp4",
+  },
+  {
+    img: "/images/da.webp",
+    name: "Daniel",
+    role: "Business Owner",
+    video: "/images/daniel.mp4",
+  },
   {
     img: "/images/laura.webp",
     name: "Laura",
@@ -30,14 +42,12 @@ export const testimonials = [
     role: "Business Owner",
     video: "/images/olivatestimonial.mp4",
   },
-
   {
     img: "/images/Kelsey Yates.webp",
     name: "Kelsey",
     role: "Business Owner",
     video: "/images/kaytes.mp4",
   },
-  
   {
     img: "/images/Tracy  and Keira Hao.webp",
     name: "Tracy  and Keira Hao",
@@ -46,13 +56,76 @@ export const testimonials = [
   },
 ];
 
+// 👉 Shuru me kitne cards dikhane hain (baaki "See More" pe khulenge)
+const INITIAL_COUNT = 6;
+
+// See More / See Less ke liye thodi CSS (button ka look aapki colorBtn / wideBtn / btn classes se aayega)
+const styles = `
+.vt-see-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.vt-see-more-wrap .btn svg {
+  margin-left: 8px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+.vt-see-more-wrap .btn.is-open svg {
+  transform: rotate(180deg);
+}
+
+/* Mobile par See More kabhi nahi — wahan slider me saare testimonials hain */
+@media (max-width: 767px) {
+  .vt-see-more-wrap { display: none !important; }
+}
+
+/* naye cards aate waqt halka fade-in */
+.vt-fade-in {
+  animation: vtFadeUp 0.45s ease both;
+}
+
+@keyframes vtFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+`;
+
 export default function VideoTestimonial() {
   const [activeVideo, setActiveVideo] = useState(null);
+  const [showAll, setShowAll] = useState(false);
+  const sectionRef = useRef(null);
+  const gridRef = useRef(null);
+  const [gridVisible, setGridVisible] = useState(true);
+
+  // Desktop grid chhupa hai (mobile/slider view) to See More bhi mat dikhao
+  useEffect(() => {
+    const check = () => {
+      const el = gridRef.current;
+      setGridVisible(!!el && window.getComputedStyle(el).display !== "none");
+    };
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const hasMore = testimonials.length > INITIAL_COUNT && gridVisible;
+  const visibleItems = showAll ? testimonials : testimonials.slice(0, INITIAL_COUNT);
+
+  const toggleShowAll = () => {
+    if (showAll) {
+      // See Less pe wapas section ke top pe scroll
+      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setShowAll((prev) => !prev);
+  };
 
   // 🔥 slick settings
   const settings = {
     dots: true,
-    infinite: false,
+    infinite: true, // last slide ke baad wapas pehle pe — saare testimonials loop me chalte rahenge
     speed: 500,
     slidesToShow: 3,
     slidesToScroll: 1,
@@ -73,13 +146,58 @@ export default function VideoTestimonial() {
 
   return (
     <>
-      <div className="vt-section pp-slider">
+      <style>{styles}</style>
+
+      <div className="vt-section pp-slider" ref={sectionRef}>
         <div className="sectionHeading text-center">
           <h2>Real Voices, Real Results</h2>
         </div>
 
         <div className="container">
-       <div class="vtt-grid desktop-section">
+          <div className="vtt-grid desktop-section" ref={gridRef}>
+            {visibleItems.map((item, index) => (
+              <div
+                key={index}
+                className={index >= INITIAL_COUNT ? "vt-fade-in" : ""}
+                style={
+                  index >= INITIAL_COUNT
+                    ? { animationDelay: `${(index - INITIAL_COUNT) * 0.08}s` }
+                    : undefined
+                }
+              >
+                <div
+                  className="vt-card"
+                  onClick={() => setActiveVideo(item.video)}
+                >
+                  <img src={item.img} alt={item.name} />
+
+                  {/* PLAY BUTTON */}
+                  <div className="playBtntest"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"></path></svg></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* SEE MORE / SEE LESS — sirf desktop grid ke saath, mobile par nahi */}
+          {hasMore && (
+            <div className="desktop-section">
+              <div className="vt-see-more-wrap">
+                <button
+                  type="button"
+                  className={`colorBtn wideBtn btn ${showAll ? "is-open" : ""}`}
+                  onClick={toggleShowAll}
+                >
+                  {showAll ? "See Less" : "See More"}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* MOBILE SLIDER — hamesha saare testimonials (See More ka koi asar nahi) */}
+          <Slider {...settings} className="for-mobile-only">
             {testimonials.map((item, index) => (
               <div key={index}>
                 <div
@@ -93,29 +211,9 @@ export default function VideoTestimonial() {
                 </div>
               </div>
             ))}
-    
+          </Slider>
         </div>
-		
-		  <Slider {...settings} className="for-mobile-only">
-		    {testimonials.map((item, index) => (
-              <div key={index}>
-                <div
-                  className="vt-card"
-                  onClick={() => setActiveVideo(item.video)}
-                >
-                  <img src={item.img} alt={item.name} />
-
-                  {/* PLAY BUTTON */}
-                  <div className="playBtntest"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"></path></svg></div>
-                </div>
-              </div>
-            ))}
-		        </Slider>
       </div>
-</div>
-
-
-
 
       {/* POPUP */}
       {activeVideo && (

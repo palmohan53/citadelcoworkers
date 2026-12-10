@@ -3,6 +3,7 @@ import axios from "axios";
 import API_HOST from "../config/APIHost";
 import API_ENDPOINTS from "../config/APIEndPoints";
 import { useNavigate } from "react-router-dom";
+import VideoTestimonial from "../Component/VideoTestimonial";
 
 /* ---------- styles (kept in this file) ---------- */
 const CSS = `
@@ -13,6 +14,8 @@ section.workforce-shift-section {
 
     margin-top: -69px;
 }
+    .mainHeader
+    {display:none;}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:400 16px/1.65 Poppins,system-ui,sans-serif;background:#fff;color:var(--ink);overflow-x:hidden}
 h1,h2,h3{margin:0 0 .5em;line-height:1.15;letter-spacing:-.025em;font-weight:600}
@@ -22,10 +25,8 @@ p{margin:0 0 1em}.w{max-width:80%;margin:0 auto;padding:0 22px}section{padding:9
     padding-bottom: 0;
 } section.workforce-shift-section {
     padding-bottom: .0;
-}.
-
-
-hd{max-width:680px;margin-bottom:46px}.hd p{color:var(--mut);font-size:1.03rem}
+}
+.hd{max-width:680px;margin-bottom:46px}.hd p{color:var(--mut);font-size:1.03rem}
 .tag{display:inline-block;color:var(--b);font-weight:600;font-size:.85rem;margin-bottom:12px;padding-left:34px;position:relative}.tag:before{content:"";position:absolute;left:0;top:50%;width:24px;height:2px;background:var(--b)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font:600 .96rem Poppins,sans-serif;text-decoration:none;border:2px solid var(--b);background:var(--b);color:#fff;cursor:pointer;transition:.2s}
 .btn:hover{background:var(--bd);border-color:var(--bd);transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(32,78,207,.8)}
@@ -56,7 +57,7 @@ nav .links{display:flex;gap:28px}nav .links a{color:var(--ink);text-decoration:n
 .App.CitadelLanding header.mainHeader
  {
     display: none;
-}.App.CitadelLanding footer.citadel-footer
+}footer.citadel-footer
 {
    display: none;
 }
@@ -80,7 +81,7 @@ nav .links{display:flex;gap:28px}nav .links a{color:var(--ink);text-decoration:n
     z-index: 0;
     pointer-events: none;
 }
-  .App.CitadelLanding footer {
+  footer {
     height: auto;
     min-height: auto;
     min-height: auto;
@@ -459,7 +460,7 @@ footer{background:#0a1650;color:#9fb0e6;padding:26px 0;font-size:.82rem;text-ali
 .hero2:before,.hero2:after{display:none}
 .hero-video-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .hero-video-bg video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center center}
-.hero-video-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(5, 12, 28, .62) 0%, rgb(5 12 28 / 78%) 48%, rgba(5, 12, 28, .68) 100%) !important;z-index:-1}
+.hero-video-overlay{position:absolute;inset:0;background:#000;opacity:0.8;z-index:-1}
 .hero2 .w{position:relative;z-index:1;width:100%;max-width:1200px}
 .hero2 .g{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:48px;align-items:center}
 .hero2 .hero-copy{text-align:left}
@@ -1050,6 +1051,81 @@ nav .nav-contact svg{color:#fff}
 /* ---------- phone banner image (<=575px) ---------- */
 .hero-mobile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
 
+/* ---------- contact: "Why Choose Citadel Coworkers?" list ---------- */
+.cta-why{margin:8px 0 4px;padding:22px 22px 20px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.cta-why h3{margin:0 0 14px;color:#fff;font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+.cta-why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.cta-why li{display:flex;align-items:center;gap:10px;color:#fff;font-size:.9rem;font-weight:500;line-height:1.4}
+.cta-why-tick{width:22px;height:22px;flex:none;border-radius:50%;background:#fff;color:var(--b);display:grid;place-items:center}
+.cta-why-tick svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.cta-why{padding:18px 16px}.cta-why ul{grid-template-columns:1fr;gap:10px}.cta-why li{font-size:.86rem}}
+
+/* ---------- contact: Email us + Call us in one line ---------- */
+.cta-contact-details{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:14px 32px!important}
+@media(max-width:480px){.cta-contact-details{flex-direction:column!important;align-items:flex-start;gap:14px!important}}
+
+/* ---------- "Featured In" media strip (no box) ---------- */
+.fi-section{padding:52px 0 0;background:#fff}
+h2.fi-heading{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 18px;color:var(--mut);font-size:.8rem!important;font-weight:700!important;letter-spacing:.16em!important;line-height:1.4!important;text-transform:uppercase}
+h2.fi-heading:before,h2.fi-heading:after{content:"";flex:0 1 70px;height:1px;background:linear-gradient(90deg,transparent,#b8c9f7)}
+h2.fi-heading:after{background:linear-gradient(90deg,#b8c9f7,transparent)}
+.fi-inner{padding:0}
+.fi-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.fi-track{display:flex;align-items:center;width:max-content;animation:fi-scroll 28s linear infinite}
+.fi-marquee:hover .fi-track{animation-play-state:paused}
+.fi-item{flex:none;display:flex;align-items:center;justify-content:center;width:220px;height:64px;padding:0 26px}
+.fi-logo{display:block;max-height:38px;max-width:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s,transform .3s}
+.fi-logo.fi-logo-big{max-height:60px;height:60px}
+.fi-item:hover .fi-logo{filter:none;opacity:1;transform:scale(1.06)}
+@keyframes fi-scroll{to{transform:translateX(-50%)}}
+@media(max-width:700px){.fi-section{padding:38px 0 0}h2.fi-heading{font-size:.72rem!important;gap:10px;margin-bottom:10px}h2.fi-heading:before,h2.fi-heading:after{flex-basis:36px}.fi-item{width:160px;height:52px;padding:0 18px}.fi-logo{max-height:28px}.fi-logo.fi-logo-big{max-height:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){.fi-track{animation:none!important;flex-wrap:wrap;justify-content:center;width:100%}.fi-item[aria-hidden="true"]{display:none}}
+
+/* ---------- offer / lead-magnet section (slim banner) ---------- */
+.offer-section{padding:32px 0 20px;background:#fff}
+.offer-box{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;border-radius:18px;padding:22px 28px;color:#fff;background:radial-gradient(circle at 95% 0%,rgba(245,196,81,.25),transparent 30%),linear-gradient(135deg,#204ecf 0%,#15349a 55%,#0e2370 100%);box-shadow:0 24px 50px -34px rgba(14,35,112,.7)}
+.offer-box>*{position:relative}
+.offer-head{min-width:0}
+.offer-badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;padding:4px 11px;border-radius:99px;background:#f5c451;color:#3d2a00;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.offer-badge svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section.offer-section .offer-head h2{color:#fff;margin:0 0 10px;font-size:clamp(1.1rem,1.8vw,1.4rem)!important;line-height:1.3!important}
+.offer-head h2 span{color:#f5c451}
+.offer-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.offer-list li{display:inline-flex;align-items:center;gap:6px;color:#dbe5ff;font-size:.8rem;font-weight:500}
+.offer-list svg{width:15px;height:15px;flex:none;fill:none;stroke:#f5c451;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.offer-btn{flex:none;background:#f5c451!important;border-color:#f5c451!important;color:#2a1d00!important;padding:12px 22px;font-size:.9rem}
+.offer-btn:hover{background:#ffd36b!important;border-color:#ffd36b!important;box-shadow:0 12px 24px -12px rgba(245,196,81,.8)}
+@media(max-width:760px){.offer-box{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px;border-radius:16px}.offer-btn{justify-content:center}}
+
+/* ---------- hero: US hourly starting price inside the description ---------- */
+.hero2 .lead .lead-price{color:#f5c451;font-weight:700;white-space:nowrap}
+
+/* ---------- same space below every section heading ---------- */
+section .hd,.real-results-heading,.testimonials-heading,.talent-head,.case-studies-intro,.svct-hd{margin-bottom:44px!important}
+.talent-head .hd{margin-bottom:0!important}
+section .hd h2,.real-results-heading h2,.testimonials-heading h2,.talent-head h2,.case-studies-intro h2,.svct-hd h2,.cta-copy h2{margin-bottom:14px!important}
+section .hd h2:last-child,.real-results-heading h2:last-child,.testimonials-heading h2:last-child,.talent-head h2:last-child{margin-bottom:0!important}
+@media(max-width:600px){section .hd,.real-results-heading,.testimonials-heading,.talent-head,.case-studies-intro,.svct-hd{margin-bottom:28px!important}}
+
+/* ---------- stats: all 4 numbers same size, each on one line (laptop + phone) ---------- */
+.stats .w > div b{font-size:clamp(1.35rem,2.1vw,1.9rem)!important;white-space:nowrap!important;letter-spacing:-.02em}
+@media(max-width:600px){.stats .w > div b{font-size:clamp(1rem,4.4vw,1.25rem)!important}}
+
+/* ---------- same heading size for every section (VideoTestimonial included) ---------- */
+section h2,
+.video-testimonial-wrap h1,
+.video-testimonial-wrap h2,
+.real-results-heading h2,
+.testimonials-heading h2,
+.case-studies-intro h2,
+.workforce-shift-copy h2,
+.cta-copy h2{
+  font-size:clamp(1.7rem,3vw,2.4rem)!important;
+  line-height:1.15!important;
+  letter-spacing:-.025em!important;
+  font-weight:600!important;
+}
+
 `;
 
 /* ---------- icons ---------- */
@@ -1088,7 +1164,7 @@ const SUPPORT = [
   ["Hourly", "Flexible support based on workload and demand.", "Hourly", "Flexible support based on workload and demand.", ["Variable workloads", "Support when demand changes"]],
   ["Project-based", "Specialized expertise for defined deliverables.", "Project-based", "Specialized expertise for defined deliverables.", ["Defined scope", "Specific deliverables"]],
 ];
-const STATS = [[200, "+", "Companies served*"], [98, "%", "Client satisfaction*"], [48, " hours", "Talent matching target*"], [25, "+ domains", "Experienced Professional*"]];
+const STATS = [[200, "+", "Companies served*"], [98, "%", "Client satisfaction*"], [48, " hours", "Talent matching target*"], [50, "+ domains", "Experienced Professional*"]];
 const MODELS = [
   { tag: "Ongoing ownership", name: "Full-time", icon: "brief", desc: "A dedicated professional for a consistent workload and an ongoing role in your business.", pts: ["Daily responsibilities", "Long-term team integration", "Consistent business context"], best: "For roles needing dedicated attention" },
   { tag: "Regular support", name: "Part-time", icon: "clock", desc: "Dedicated support for a defined portion of the working week.", pts: ["Recurring tasks", "Work that doesn't need a full-time role", "Planned weekly support"], best: "For steady but limited workloads" },
@@ -1156,24 +1232,56 @@ const STEPS = [
   ["Set up the engagement", "Align on responsibilities, workflows, communication and onboarding requirements."],
   ["Work and adapt", "Collaborate with your professional and discuss changes as your workload evolves."],
 ];
+/* "Featured In" media logos */
+const FEATURED_IN = [
+  { name: "The Chronicle Journal", logo: "https://virtualassistant24x7.com/wp-content/uploads/2026/03/The-Chronicle-Journal.webp" },
+  { name: "Barchart", logo: "https://virtualassistant24x7.com/wp-content/uploads/2026/03/bc-logo-1.webp" },
+  { name: "Associated Press", logo: "https://virtualassistant24x7.com/wp-content/uploads/2026/01/apnew-logo-1.png", big: true },
+  { name: "XPR Media", logo: "https://virtualassistant24x7.com/wp-content/uploads/2026/03/xpr.webp" },
+  { name: "Open PR", logo: "https://virtualassistant24x7.com/wp-content/uploads/2026/03/openpr-logo-slogan.webp" },
+];
+/* Offer / lead-magnet section */
+const OFFER_ITEMS = [
+  { icon: "spark", title: "Free AI Assessment" },
+  { icon: "shield", title: "Money-Back Guarantee" },
+  { icon: "refresh", title: "Free Replacement" },
+];
+/* Contact section: "Why Choose Citadel Coworkers?" points */
+const WHY_CHOOSE = [
+  "100% Money-Back Guarantee",
+  "Certified Professionals",
+  "Free AI Bottleneck Assessment",
+  "Role-Based Talent Matching",
+  "Free Resource Replacement",
+  "NDA-Backed Confidentiality",
+];
 /* Resources (team members) slider: name, designation, experience, hourly rate, photo URL and skills */
 const RATE_CURRENCY = "$";
 const TEAM = [
-  { name: "Raj Kumar", role: "Link Building Strategist", exp: "6+ yrs experience", rate: 8, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/03/aDITI.webp", skills: ["Backlink Acquisition", "Outreach Campaigns", "Competitor Analysis"] },
+
+{ name: "Aditi Bhatia", role: "E-commerce Listing Specialist & Amazon VA", exp: "5+ yrs experience", rate: 9, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/09/Aditi-Bhatia.webp", skills: ["Exchange Online", "Power Automate", " Teams"] },
+
+  
+
+{ name: "Praveen Singh", role: "Office 365 Integration Consultant", exp: "4+ yrs experience", rate: 6, image: "https://virtualassistant24x7.com/wp-content/uploads/2025/12/TEam-image-1024-35-1.webp", skills: ["Exchange Online", "Power Automate", " Teams"] },
+
+  
+   { name: "Keshav Kumar", role: "Remarketing & Audience Strategist", exp: "5+ yrs experience", rate: 6, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/01/Keshav-Kumar-1.webp", skills: ["Remarketing lists", "Audience Segmentation", "ROAS Optimization"] },
+     { name: "Kumari Santosh", role: "Senior Copywriter", exp: "8+ yrs experience", rate: 8, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/11/santosh.webp", skills: ["Keyword Strategy", "Content Optimization", "E-A-T Compliance", "Blog Scaling"] },
+	 
+	 
+  { name: "Rahul Sharma", role: "Microsoft Excel & Access Automation Expert", exp: "6+ yrs experience", rate: 8, image: "	https://virtualassistant24x7.com/wp-content/uploads/2025/12/TEam-image-1024-38.webp", skills: ["Excel", " Access", "Power Query"] },
   { name: "Priya Singh", role: "Content SEO Expert", exp: "8+ yrs experience", rate: 8, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/01/pRIYA-3.webp", skills: ["Keyword Strategy", "Content Optimization", "E-A-T Compliance", "Blog Scaling"] },
   { name: "Anjali Ahuja", role: "SharePoint & Collaboration Specialist", exp: "5+ yrs experience", rate: 6, image: "https://virtualassistant24x7.com/wp-content/uploads/2025/12/TEam-image-1024-37.webp", skills: ["SharePoint", "OneDrive", "Microsoft Power Automate"] },
+    { name: "Dilip Sahu", role: "3D Modeling & Texturing Specialist - $8/hour ", exp: "5+ yrs experience", rate: 8, image:"https://virtualassistant24x7.com/wp-content/uploads/2026/04/team-3.webp", skills: ["Topology Optimization", "Audience Segmentation", "ROAS Optimization"] },
+	
   { name: "Divya Krishnan", role: "E-Commerce Customer Support Executive", exp: "5+ yrs experience", rate: 7, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/09/divya.webp", skills: ["React", "E-Commerce Chat Support", "Customer Service Management", "Returns Handling"] },
   { name: "Rakesh Mehta", role: "E-Commerce Operations Assistant & Order Management Specialist", exp: "8+ yrs experience", rate: 8, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/09/TEam-image-1024-1.webp", skills: ["E-Commerce Order Management", "Inventory Coordination", "Supplier Liaison"] },
+   { name: "Diksha Sharma", role: "Senior Web Designer", exp: "5+ yrs experience", rate: 8, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/11/diksha.webp", skills: ["Keyword Strategy", "Content Optimization", "E-A-T Compliance", "Blog Scaling"] },
   { name: "Samar Yadav", role: "Technical Documentation Writer", exp: "7+ yrs experience", rate: 7, image: "https://virtualassistant24x7.com/wp-content/uploads/2025/03/TEam-image-1024-9.webp", skills: ["Documentation", "User Manuals", "API Docs"] },
   { name: "Neha Joshi", role: "SEO Content Writer", exp: "5+ yrs experience", rate: 6, image: "https://virtualassistant24x7.com/wp-content/uploads/2025/03/neha.webp", skills: ["SEO", "Writing Blogs", "Copywriting"] },
   { name: "Aarav Mehta", role: "Character Animation for Marketing & E-Learning", exp: "5+ yrs experience", rate: 9, image: "https://virtualassistant24x7.com/wp-content/uploads/2026/08/Aarav-Mehta-1.webp", skills: ["Lip Sync Animation", "After Effects", "Spine 2D"] },
   { name: "Mia Tan", role: "Visual Web Designer", exp: "4+ yrs experience", rate: 12, image: "https://virtualassistant24x7.com/wp-content/uploads/2025/12/KAVYA.webp", skills: ["Visual Web Design", "Brand-Aligned Systems", "Typography"] },
-];
-const FAQ = [
-  ["How do I decide which engagement model is right?", "Consider how much work needs to be done, how regularly it comes in and whether it has a defined scope. Full-time and part-time models suit ongoing responsibilities, hourly support can suit variable workloads, and project-based support can suit defined deliverables."],
-  ["Will the professional work with my existing team?", "Citadel's dedicated employee model is designed for professionals to work to your instructions, timelines and processes, with day-to-day communication through your chosen tools."],
-  ["Can the level of support change as my workload changes?", "Citadel offers flexible engagement approaches. Discuss expected changes in hours, responsibilities or project scope with the team so the arrangement can be assessed against your requirements."],
-  ["What if I am not sure what role or skills I need?", "Tell us about the work you want to delegate, the tools you use and the outcome you are aiming for. The team can help identify the type of professional and engagement model to consider."],
 ];
 
 /* ---------- small helpers ---------- */
@@ -1225,46 +1333,27 @@ function Count({ to, suffix }) {
 }
 
 /* ---------- sections ---------- */
-/* phone banner: image instead of video at <=575px (video is not loaded on phones) */
-const HERO_MOBILE_QUERY = "(max-width:575px)";
-function useIsMobileHero() {
-  const get = () => typeof window !== "undefined" && window.matchMedia(HERO_MOBILE_QUERY).matches;
-  const [mobile, setMobile] = useState(get);
-  useEffect(() => {
-    const mq = window.matchMedia(HERO_MOBILE_QUERY);
-    const onChange = () => setMobile(mq.matches);
-    onChange();
-    mq.addEventListener ? mq.addEventListener("change", onChange) : mq.addListener(onChange);
-    return () => (mq.removeEventListener ? mq.removeEventListener("change", onChange) : mq.removeListener(onChange));
-  }, []);
-  return mobile;
-}
+/* hero banner image: same image on desktop, tablet and phone */
+const HERO_BANNER = "https://virtualassistant24x7.com/wp-content/uploads/2026/11/banner-lp.webp";
 
 function Hero() {
-  const mobile = useIsMobileHero();
   return (
     <header className="hero2">
       <div className="hero-video-bg" aria-hidden="true">
-        {mobile ? (
-          <img className="hero-mobile-img" src="/images/mobile-image.webp" alt="" fetchpriority="high" />
-        ) : (
-          <video autoPlay muted loop playsInline preload="auto">
-            <source src="/images/meta%20video.mp4" type="video/mp4" />
-          </video>
-        )}
+        <img className="hero-mobile-img" src={HERO_BANNER} alt="" fetchpriority="high" />
       </div>
       <div className="hero-video-overlay" aria-hidden="true" />
       <div className="w g">
         <div className="hero-copy">
           <h1>Hire Across Domains. <span className="hb">Build a Team That Delivers.</span></h1>
           <p className="lead">
-            <span className="lead-desktop">Build a remote workforce from India that supports your business goals across virtual assistance, operations, finance, marketing, technology, design and more.</span>
-            <span className="lead-mobile">Build a remote team from India across virtual assistance, operations, finance, marketing, technology, design and more.</span>
+            <span className="lead-desktop">Build a remote workforce from India that supports your business goals across virtual assistance, operations, finance &amp; accounting, marketing, AI &amp; automation, design and more, with skilled professionals <b className="lead-price">starting at US$6/hour</b>.</span>
+            <span className="lead-mobile">Build a remote team from India across virtual assistance, operations, finance, marketing, AI &amp; automation, design and more, <b className="lead-price">starting at US$6/hour</b>.</span>
           </p>
           <div className="ctas">
-            <a className="btn" href="#models">Explore Engagement Models <Icon n="arrow" className="button-icon" /></a>
+            <a className="btn" href="#contact">Build Your Team <Icon n="arrow" className="button-icon" /></a>
           </div>
-          <a className="hero-offer-badge" href="#contact">
+          <a className="hero-offer-badge" href="#offer">
             <Icon n="gift" className="hero-offer-icon" />
             <span>1-Week Free Trial</span>
           </a>
@@ -1279,6 +1368,50 @@ function Hero() {
   );
 }
 
+function FeaturedIn() {
+  // logos repeated so the strip scrolls in a seamless loop
+  const loop = [...FEATURED_IN, ...FEATURED_IN, ...FEATURED_IN, ...FEATURED_IN];
+  return (
+    <section className="fi-section" aria-label="Featured in">
+      <div className="w">
+        <h2 className="fi-heading">As Featured In</h2>
+        <div className="fi-inner">
+        <div className="fi-marquee">
+          <div className="fi-track">
+            {loop.map((x, i) => (
+              <div className="fi-item" key={i} aria-hidden={i >= FEATURED_IN.length ? "true" : undefined}>
+                <img src={x.logo} className={`fi-logo${x.big ? " fi-logo-big" : ""}`} alt={i < FEATURED_IN.length ? x.name : ""} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Offer() {
+  return (
+    <section className="offer-section" id="offer" aria-label="Special offer">
+      <div className="w">
+        <Rv className="offer-box">
+          <div className="offer-head">
+            <span className="offer-badge"><Icon n="gift" />Special Offer</span>
+            <h2><span>1 Week Free</span> + 1 Free Week Monthly for 3 Months</h2>
+            <ul className="offer-list">
+              {OFFER_ITEMS.map((x) => (
+                <li key={x.title}><Icon n={x.icon} />{x.title}</li>
+              ))}
+            </ul>
+          </div>
+          <a className="btn offer-btn" href="#contact">Claim Free Trial <Icon n="arrow" className="button-icon" /></a>
+        </Rv>
+      </div>
+    </section>
+  );
+}
+
 function Models() {
   const [i, setI] = useState(0);
   const m = MODELS[i];
@@ -1288,8 +1421,7 @@ function Models() {
       <div className="w">
         <Rv className="hd">
           <span className="tag">Choose how you work together</span>
-          <h2>Support that fits the work—not the other way around.</h2>
-          <p>Start with the level of support that makes sense for your business. We’ll understand the role, scope and workload before recommending an approach.</p>
+          <h2>Find The Right Engagement Model That Works for You</h2>
         </Rv>
         <Rv className="mdl">
           <div className="ml" role="tablist">
@@ -1373,7 +1505,13 @@ function Contact() {
           <span className="tag">LET’S TALK</span>
           <div className="cta-accent" />
           <h2>Let's start with your workload</h2>
-          <p>Share the work you need help with, the skills you’re looking for and how much support you have in mind. We’ll help you explore a suitable way to work together.</p>
+          <div className="cta-why">
+            <ul>
+              {WHY_CHOOSE.map((x) => (
+                <li key={x}><span className="cta-why-tick" aria-hidden="true"><Icon n="check" /></span>{x}</li>
+              ))}
+            </ul>
+          </div>
           <div className="cta-contact-details">
             <a href="mailto:sales@citadelcoworkers.com">
               <span className="cta-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
@@ -1414,7 +1552,7 @@ function Contact() {
               </select>
             </div>
           </div>
-          <div className="form-offer-note"><Icon n="gift" /><span>Includes a 1-week free trial + 1 week free every month for your first 3 months.</span></div>
+          <div className="form-offer-note"><Icon n="gift" /><span>1 Week Free + 1 Free Week Monthly for 3 Months</span></div>
           <button className="btn" type="submit" disabled={loading}>
             {loading ? "Submitting..." : <>Start Your Free Trial <Icon n="arrow" className="button-icon" /></>}
           </button>
@@ -1569,7 +1707,6 @@ function Testimonials() {
             <QuoteIcon className="testimonial-quote-mark" />
             <blockquote>{featured.quote}</blockquote>
             {featured.metrics && <div className="testimonial-metrics">{featured.metrics.map((metric) => <span key={metric}>{metric}</span>)}</div>}
-            <div className="testimonial-source">Client review · Citadel Coworkers</div>
           </article>
           <div className="testimonial-grid">
             {items.map((item) => (
@@ -1579,7 +1716,6 @@ function Testimonials() {
                 <QuoteIcon className="testimonial-card-quote" />
                 <blockquote>{item.quote}</blockquote>
                 {item.metrics && <div className="testimonial-metrics">{item.metrics.map((metric) => <span key={metric}>{metric}</span>)}</div>}
-                <div className="testimonial-meta">Client review · Citadel Coworkers</div>
               </article>
             ))}
           </div>
@@ -1636,8 +1772,8 @@ function Services() {
       <div className="w">
         <Rv className="hd">
           <span className="tag">Expertise across business functions</span>
-          <h2>Explore Services That Support Your Business Goals</h2>
-          <p>Bring in individual professionals or build support across functions. Explore the areas where Citadel can help.</p>
+          <h2>Explore Our Range of Services That Support Your Business Goals</h2>
+   
         </Rv>
         <Rv>
           <div className="svc-tabs" role="tablist" aria-label="Service categories">
@@ -1724,8 +1860,7 @@ function Resources() {
       <div className="w">
         <div className="talent-head">
           <Rv className="hd">
-            <h2>Resources to Help Your Business Move Forward</h2>
-            <p>Explore practical insights, expert guidance and useful resources to help you make informed business decisions.</p>
+            <h2>Dedicated Resources That Work as Part of Your Team</h2>
           </Rv>
           <div className="talent-nav">
             <button type="button" aria-label="Previous resources" onClick={prev}><Icon n="arrow" /></button>
@@ -1766,7 +1901,7 @@ function Resources() {
 
 /* ---------- page meta (title + description) ---------- */
 const PAGE_TITLE = "Hire Remote Professionals Across Domains | Citadel Coworkers";
-const PAGE_DESCRIPTION = "Build a remote workforce from India across virtual assistance, finance, marketing, technology, design and more. Full-time, part-time, hourly or project-based.";
+const PAGE_DESCRIPTION = "Build a remote workforce from India across virtual assistance, finance & accounting, marketing, AI & automation, design and more. Full-time, part-time, hourly or project-based.";
 
 function usePageMeta(title, description) {
   useEffect(() => {
@@ -1797,7 +1932,7 @@ export default function CitadelLanding() {
       <style>{CSS}</style>
       <nav>
         <div className="w">
-          <a className="logo" href="#" aria-label="Citadel Coworkers home">
+          <a className="logo" href="https://citadelcoworkers.com/" aria-label="Citadel Coworkers home">
             <img
               src="/images/logo-white.png"
               alt="Citadel Coworkers"
@@ -1825,6 +1960,12 @@ export default function CitadelLanding() {
         {STATS.map(([n, suffix, label]) => <div key={label}><Count to={n} suffix={suffix} /><span>{label}</span></div>)}
       </div></div>
 
+      {/* Featured In media strip */}
+      <FeaturedIn />
+
+      {/* Offer (lead magnet) */}
+      <Offer />
+
       {/* Services */}
       <Services />
 
@@ -1837,6 +1978,11 @@ export default function CitadelLanding() {
       {/* Case studies */}
       <CaseStudies />
 
+      {/* Video Testimonials (Client Testimonials ke upar) */}
+      <div className="video-testimonial-wrap">
+        <VideoTestimonial />
+      </div>
+
       {/* Testimonials */}
       <Testimonials />
 
@@ -1844,25 +1990,11 @@ export default function CitadelLanding() {
       <section id="how">
         <div className="w">
           <Rv className="hd" style={{ textAlign: "center", marginInline: "auto" }}>
-            <h2>A clear 4-step path from requirement to delivery</h2>
+            <h2>How to Get Started With Citadel</h2>
             <p>Tell us what you need, review relevant profiles and move forward with a setup that fits your requirements.</p>
           </Rv>
           <div className="steps">
             {STEPS.map(([t, d], i) => <Rv key={t} i={i} className="st"><h3>{t}</h3><p>{d}</p></Rv>)}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 8: FAQ */}
-      <section className="alt" id="faq">
-        <div className="w">
-          <Rv className="hd" style={{ textAlign: "center", marginInline: "auto" }}><h2>Frequently asked questions</h2></Rv>
-          <div className="faq">
-            {FAQ.map(([q, a], i) => (
-              <Rv as="details" key={q} i={i} open={i === 0 ? true : undefined}>
-                <summary>{q}</summary><p>{a}</p>
-              </Rv>
-            ))}
           </div>
         </div>
       </section>

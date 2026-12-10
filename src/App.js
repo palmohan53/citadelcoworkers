@@ -50,8 +50,13 @@ const CitadelOutsourcingPage = React.lazy(() => import("./Pages/OutsourcingPainP
 const CitadelLanding = React.lazy(() => import("./Pages/MetaaddNove.js"));
 
 
+/* Landing pages that have their own header/footer: site Header, Footer and popup are not rendered here,
+   so they never flash on screen while the landing page chunk is loading */
+const LANDING_PATHS = ["/lp/"];
+
 function App() {
   const location = useLocation();
+  const isLanding = LANDING_PATHS.some((p) => location.pathname.startsWith(p));
 useEffect(() => {
   fetch("https://ipwho.is/")
     .then((res) => res.json())
@@ -111,6 +116,7 @@ useEffect(() => {
     }
 
     // other pages
+    if (isLanding) return "CitadelLanding landing-page";
     if (path === "/") return "home-page";
     if (path.includes("about")) return "about-page";
     if (path.includes("contact")) return "contact-page";
@@ -147,9 +153,9 @@ useEffect(() => {
       </noscript>
   
 
-  <HalloweenOfferPopup />
+  {!isLanding && <HalloweenOfferPopup />}
 
-      <Header />
+      {!isLanding && <Header />}
 <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -196,18 +202,15 @@ useEffect(() => {
                 <Route path="/services/dm-landing-uk" element={<DMUK />} />
                      <Route path="/services/dm-landing-us" element={<DMmetaTeam />} />
                    <Route path="/case-study" element={<CaseStudiesPage />} />
-                   <Route path="/services/newlandingpage" element={<Newlandingpage />} />
+                   <Route path="/lo/newlandingpage" element={<Newlandingpage />} />
                     <Route path="/OutsourcingPainPoints" element={<CitadelOutsourcingPage />} />
-    <Route path="*" element={<NotFound />} />
-         <Route
-  path="/services/CitadelLanding/"
-  element={<CitadelLanding />}
-/>
+        <Route path="/lp/hire-across-domains/" element={<CitadelLanding />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
  
 </Suspense>
-{showFooter && <Footer />}
+{showFooter && !isLanding && <Footer />}
     
     </div>
   );
