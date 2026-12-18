@@ -5,54 +5,63 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
+
 export const testimonials = [
   {
     img: "/images/Thubnail (1) (1).webp",
     name: "Shopiea",
     role: "Business Owner",
     video: "/images/Shopiea.mp4",
+    country: "",
   },
   {
     img: "/images/da.webp",
     name: "Daniel",
     role: "Business Owner",
     video: "/images/daniel.mp4",
+    country: "UK",
   },
   {
     img: "/images/laura.webp",
     name: "Laura",
     role: "Gastroenterology Consultant",
     video: "/images/laura.mp4",
+    country: "",
   },
   {
     img: "/images/Michael Lin.webp",
     name: "Michael Lin",
     role: "Legal Advisor",
     video: "/images/mich.mp4",
+    country: "UK",
   },
   {
     img: "/images/davidholenm.webp",
     name: "david",
     role: "Kings Homes and Associates",
     video: "/images/davidtest.mp4",
+    country: "",
   },
   {
     img: "/images/Olivia Thompson.webp",
     name: "Olivia",
     role: "Business Owner",
     video: "/images/olivatestimonial.mp4",
+    country: "UK",
   },
   {
     img: "/images/Kelsey Yates.webp",
     name: "Kelsey",
     role: "Business Owner",
     video: "/images/kaytes.mp4",
+    country: "",
   },
   {
     img: "/images/Tracy  and Keira Hao.webp",
     name: "Tracy  and Keira Hao",
     role: "Business Owner",
     video: "/images/Tracy  and Keira Hao.mp4",
+    country: "",
   },
 ];
 
@@ -93,12 +102,21 @@ const styles = `
 }
 `;
 
-export default function VideoTestimonial() {
+// priorityRegion="UK" sirf UK landing page se aata hai — baaki pages par order same rahega
+export default function VideoTestimonial({ priorityRegion }) {
   const [activeVideo, setActiveVideo] = useState(null);
   const [showAll, setShowAll] = useState(false);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
   const [gridVisible, setGridVisible] = useState(true);
+
+  // UK page par UK wale pehle, baaki usi order me peeche
+  const items = priorityRegion
+    ? [...testimonials].sort(
+        (a, b) =>
+          Number(b.country === priorityRegion) - Number(a.country === priorityRegion)
+      )
+    : testimonials;
 
   // Desktop grid chhupa hai (mobile/slider view) to See More bhi mat dikhao
   useEffect(() => {
@@ -111,8 +129,8 @@ export default function VideoTestimonial() {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  const hasMore = testimonials.length > INITIAL_COUNT && gridVisible;
-  const visibleItems = showAll ? testimonials : testimonials.slice(0, INITIAL_COUNT);
+  const hasMore = items.length > INITIAL_COUNT && gridVisible;
+  const visibleItems = showAll ? items : items.slice(0, INITIAL_COUNT);
 
   const toggleShowAll = () => {
     if (showAll) {
@@ -157,7 +175,7 @@ export default function VideoTestimonial() {
           <div className="vtt-grid desktop-section" ref={gridRef}>
             {visibleItems.map((item, index) => (
               <div
-                key={index}
+                key={item.video}
                 className={index >= INITIAL_COUNT ? "vt-fade-in" : ""}
                 style={
                   index >= INITIAL_COUNT
@@ -198,8 +216,8 @@ export default function VideoTestimonial() {
 
           {/* MOBILE SLIDER — hamesha saare testimonials (See More ka koi asar nahi) */}
           <Slider {...settings} className="for-mobile-only">
-            {testimonials.map((item, index) => (
-              <div key={index}>
+            {items.map((item) => (
+              <div key={item.video}>
                 <div
                   className="vt-card"
                   onClick={() => setActiveVideo(item.video)}

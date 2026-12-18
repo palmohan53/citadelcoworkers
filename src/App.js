@@ -48,7 +48,7 @@ const DMmetaTeam = React.lazy(() => import("./Pages/DMTeamMeta.js"));
 const Newlandingpage = React.lazy(() => import("./Pages/Newlandingpage.js"));
 const CitadelOutsourcingPage = React.lazy(() => import("./Pages/OutsourcingPainPoints.js"));
 const CitadelLanding = React.lazy(() => import("./Pages/MetaaddNove.js"));
-
+const CitadelLandingUK = React.lazy(() => import("./Pages/MetadsNoveUK.js"));
 
 /* Landing pages that have their own header/footer: site Header, Footer and popup are not rendered here,
    so they never flash on screen while the landing page chunk is loading */
@@ -205,6 +205,7 @@ useEffect(() => {
                    <Route path="/lo/newlandingpage" element={<Newlandingpage />} />
                     <Route path="/OutsourcingPainPoints" element={<CitadelOutsourcingPage />} />
         <Route path="/lp/hire-across-domains/" element={<CitadelLanding />} />
+                <Route path="/lp/hire-across-domains-uk/" element={<CitadelLandingUK />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
 

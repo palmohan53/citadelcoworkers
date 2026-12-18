@@ -459,27 +459,141 @@
 	
     "Services",
     "TeamSection",
-	"certifications",
+
 	  "ToolsSection",
-       "ServiceBulkContentUpper",
+    "ContentModelComparison",
+      "ServiceBulkContentUpper",
+    "WhyCitadelRightFit",
+  
        "DMportfolio",
 	   "Testimonial",
        "serviceSection",
        "pricing",
-	    "ServiceBulkContent",
+	   
         "faq",
 		  "ContactForm",
-		  
-   "Blogs",
-    "BottomServices",
+		   "Blogs",
+   "Icondesign",
     "FeaturedInMarquee",
   "ConcludingSec"
   ],
+            "ContentModelComparison": {
+                "title": "How We Use AI in Digital Marketing",
+                "description": "Buyers now find brands through search, AI answers and social video. We use AI in two ways: to work faster with fewer errors and to help your brand be found and cited in AI answers. Specialists review every output and stay accountable.",
+                "headers": [
+                    "Area",
+                    "Where AI Helps",
+                    "What Stays Human"
+                ],
+                "rows": [
+                    [
+                        "SEO, GEO & AEO",
+                        "Keyword and topic clustering, site audits, tracking brand mentions in AI answers",
+                        "Strategy, fact-checking, content judgment"
+                    ],
+                    [
+                        "Paid Media",
+                        "Creative variations, anomaly alerts, bid and budget suggestions",
+                        "Budget, targeting, approvals"
+                    ],
+                    [
+                        "Content & Social",
+                        "Research, outlines, first drafts, repurposing",
+                        "Editing, accuracy, brand voice, sign-off"
+                    ],
+                    [
+                        "Email & Automation",
+                        "Segmentation ideas, subject line variants, send-time suggestions",
+                        "Consent, messaging, compliance"
+                    ],
+                    [
+                        "Analytics & reporting",
+                        "Report summaries, trend and anomaly detection",
+                        "Interpretation and decisions"
+                    ]
+                ],
+                "note": "Where AI cannot be trusted, such as facts, brand voice, spend and privacy decisions, people decide. The result is a business advantage: routine work moves faster and your specialist’s time goes to decisions that grow revenue. If you prefer limited or no AI use, we follow your policy."
+            },
+            "WhyCitadelRightFit": {
+                "title": "Why Citadel Coworkers Is the Right Fit",
+                "description": "You need specialists who fit the job, report honestly and stay accountable. Here is how we answer each challenge and why it works.",
+                "challengeLabel": "Challenge",
+                "solutionLabel": "How Citadel Coworkers solves it",
+                "benefitLabel": "Why it works",
+                "challenges": [
+                    {
+                        "title": "Activity without outcomes",
+                        "solution": "We agree on goals and the numbers that matter in onboarding, then report against them.",
+                        "benefit": "Work is judged on leads, revenue and cost, not volume of activity."
+                    },
+                    {
+                        "title": "One person, five jobs",
+                        "solution": "We match a specialist to your biggest bottleneck, whether SEO, paid, social, email or content and add roles as you grow.",
+                        "benefit": "Depth in the right channel beats shallow cover of all of them."
+                    },
+                    {
+                        "title": "Black-box reporting",
+                        "solution": "Plain-language reports with access to underlying data and ad accounts; pixels and analytics stay in your name.",
+                        "benefit": "You can verify results and keep control at all times."
+                    },
+                    {
+                        "title": "Search and AI change",
+                        "solution": "Specialists cover SEO and generative engine optimization together, tracking brand visibility in AI answers as well as rankings.",
+                        "benefit": "Your plan follows how people now discover and choose brands."
+                    },
+                    {
+                        "title": "Unreviewed automation",
+                        "solution": "AI supports research and production. Specialists review every output and strategy and budget decisions stay human.",
+                        "benefit": "You gain speed without losing accuracy or brand safety."
+                    },
+                    {
+                        "title": "Lost context",
+                        "solution": "Account support and a replacement and handover process.",
+                        "benefit": "A departure becomes a handover, not a restart."
+                    }
+                ]
+            },
+           
+		   
+            "icontextdesignheading": [
+                {
+                    "title": "Why Growing Brands Trust Citadel Coworkers",
+                    "body": "Brands want marketing built on evidence and reported honestly, not activity dressed up as results. Citadel Coworkers gives growing businesses dedicated marketing specialists from India, with the structure, support and accountability that real growth programs need.",
+                    "centerImageUrl": "/images/groyj.webp"
+                }
+            ],
+            "icontextdesign": [
+                {
+                    "imageUrl": "/images/icon-de.webp",
+                    "body": "Specialists matched to your priority channel and goals, so the right expertise starts on day one"
+                },
+                {
+                    "imageUrl": "/images/icon-dee.webp",
+                    "body": "Dedicated specialists who learn your brand and audience, without agency retainers or constant rotation"
+                },
+                {
+                    "imageUrl": "/images/icon-deee.webp",
+                    "body": "Every specialist signs an NDA before any access to your accounts is shared"
+                },
+                {
+                    "imageUrl": "/images/rep.webp",
+                    "body": "A replacement and handover process steps in if your specialist is away, so momentum does not stall"
+                },
+                {
+                    "imageUrl": "/images/iocn-3.webp",
+                    "body": "One named account contact owns your engagement and escalates concerns quickly"
+                },
+                {
+                    "imageUrl": "/images/icon-5.webp",
+                    "body": "Reported against agreed goals, with data you can review yourself and AI used only under your policy"
+                }
+            ],
             "banner":[
                     {
                         "imageUrl": "images/aggregate.png",
-                        "title": "Outsource Digital Marketing Services",
-                        "body": "Accelerate Your Business Growth with Our Expert Digital Marketing Solutions– Starts at USD 7/Hour."
+                        "title": "Outsource <span>Digital Marketing</span> Services",
+                        "body": "Add dedicated SEO, paid media, social, email and content specialists who work as an extension of your marketing team, with open reporting and AI-assisted workflows that people review <span>– Starts at USD 7/Hour.</span>",
+						"buttonText": "Find My Marketer "
                     }
                 ],
 				  "Contacttext":[
@@ -490,8 +604,8 @@
 			],
             "serviceHeading":[
                     {
-                        "title": "Efficient Business Support with Digital Marketing Solutions",
-                        "body": "Boost efficiency with our targeted marketing strategies, monitoring and reporting services, helping you stay productive and focused on business growth."
+                        "title": "Efficient Business Support with Digital Marketing Solutions ",
+                        "body": "Targeted strategy, execution, monitoring and reporting across the channels that drive growth, delivered by specialists who work inside your tools and goals. "
                     }
                 ],
             "clientsNumberHeading":[
@@ -574,8 +688,9 @@
             
              "Concludingtext":[
             {
-               "text": "Outsource Your Digital Marketing & Join Growing Brands That Have Scaled Keyword Coverage by 180% & Driven 300% Organic Traffic Growth",
-			   "buttontext":""
+               "text": "Ready to Add a Dedicated Marketer to Your Team?", 
+ "des":"Tell us your goals and where growth stalls. We will recommend the right specialist and a clear first step.  Organic Traffic Growth",
+			   "buttontext":"Send Your Requirement"
             }
         ]
         },
